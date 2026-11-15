@@ -5,6 +5,14 @@ export default function WriteUps() {
   const writeups = [
     {
       id: "1",
+      title: "TryHackMe: Grep",
+      stamp: "Case File",
+      desc: "Web foothold from OSINT: hostname and org name from the TLS certificate, a valid API key found in a public GitHub repo, then a JPEG/PHP polyglot past the upload filter.",
+      stack: "OSINT · Secret leakage · File upload bypass · Burp Suite",
+      link: "/writeups/grep/"
+    },
+    {
+      id: "2",
       title: "TryHackMe: Attacktive Directory",
       stamp: "Case File",
       desc: "Full Active Directory attack chain: Kerberos user enumeration, AS-REP Roasting a no-preauth service account, an SMB share leaking backup credentials, DCSync via DRSUAPI, and Pass-the-Hash to Administrator.",
@@ -12,7 +20,7 @@ export default function WriteUps() {
       link: "/writeups/attacktive-directory/"
     },
     {
-      id: "2",
+      id: "3",
       title: "HackSmarter: Kitsune",
       stamp: "Case File",
       desc: "Six-hop AD compromise from an anonymous guest: cracked Password Safe vault, ADCS ESC13 into HelpDesk, GenericAll account takeover, DPAPI credential recovery, gMSA password read and Backup Operators to DCSync.",
