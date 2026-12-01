@@ -6,7 +6,6 @@ export default function Education() {
     <section id="education" className="section">
       <div className="section-head">
         <div className="section-title">Education & Certifications</div>
-        <div className="section-count">04 entries</div>
       </div>
 
       <div className="edu-entry">
@@ -14,7 +13,7 @@ export default function Education() {
           <span className="edu-date">2024 — 2028</span>
           <span className="edu-title">B.Tech in Computer Science</span>
         </div>
-        <p className="edu-desc">Nirma University, Ahmedabad · GPA: 8.2/10</p>
+        <p className="edu-desc">Nirma University, Ahmedabad · CGPA 8.23 · Expected 2028</p>
       </div>
 
       <div className="section-head" style={{ marginTop: '56px' }}>

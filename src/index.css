@@ -62,6 +62,9 @@ body {
   outline: 1px dashed var(--stamp);
 }
 
+:root.dark .redact { background: #050505; color: #050505; outline: 1px solid var(--line); }
+:root.dark .redact:hover, :root.dark .redact:focus-visible { background: transparent; color: var(--ink); outline: 1px dashed var(--stamp); }
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

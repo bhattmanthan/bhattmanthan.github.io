@@ -1,11 +1,10 @@
 import Masthead from './components/Masthead'
 import Hero from './components/Hero'
-import About from './components/About'
+import Proof from './components/Proof'
 import Skills from './components/Skills'
 import Experience from './components/Experience'
 import Exhibits from './components/Exhibits'
 import WriteUps from './components/WriteUps'
-import FieldReports from './components/FieldReports'
 import Education from './components/Education'
 import Footer from './components/Footer'
 
@@ -21,12 +20,11 @@ function App() {
     <div className="wrap">
       <Masthead />
       <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Exhibits />
+      <Proof />
       <WriteUps />
-      <FieldReports />
+      <Exhibits />
+      <Experience />
+      <Skills />
       <Education />
       <Footer />
     </div>

@@ -12,17 +12,13 @@ export default function Masthead() {
         </div>
       </div>
       <nav className="masthead-nav">
-        <a href="#about">About</a>
+        <a href="#writeups">Case Files</a>
         <span>·</span>
-        <a href="#skills">Skills</a>
+        <a href="#exhibits">Projects</a>
         <span>·</span>
         <a href="#experience">Experience</a>
         <span>·</span>
-        <a href="#exhibits">Exhibits</a>
-        <span>·</span>
-        <a href="#writeups">Write-Ups</a>
-        <span>·</span>
-        <a href="#field-reports">Field Reports</a>
+        <a href="#skills">Skills</a>
         <span>·</span>
         <a href="#education">Education</a>
         <span>·</span>

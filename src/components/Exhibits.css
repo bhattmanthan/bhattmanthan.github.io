@@ -84,3 +84,49 @@
   opacity: 0.85;
   text-transform: uppercase;
 }
+
+/* compact rows (projects + case files) */
+.row-list { border-top: 1px solid var(--ink); }
+.row-list-sub { margin-top: 24px; }
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  transition: padding-left .2s ease;
+}
+
+.row.is-link:hover, .row.is-link:focus-visible, a.row:hover, a.row:focus-visible {
+  padding-left: 8px;
+  outline: none;
+}
+a.row:hover .row-title, a.row:focus-visible .row-title { color: var(--stamp); }
+
+@media (min-width: 768px) {
+  .row { grid-template-columns: 90px 1fr 280px; gap: 24px; align-items: baseline; }
+  .row-tags { text-align: right; }
+}
+
+.row-num, .row-tags {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-muted);
+}
+
+.row-main { display: flex; flex-direction: column; gap: 3px; }
+
+.row-title {
+  font-family: 'IBM Plex Serif', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: color .2s;
+}
+
+.row-hook { font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }

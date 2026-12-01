@@ -74,3 +74,11 @@
 .cta-dot {
   color: var(--accent-muted);
 }
+
+.hero-open {
+  margin-top: 28px;
+  max-width: 640px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}

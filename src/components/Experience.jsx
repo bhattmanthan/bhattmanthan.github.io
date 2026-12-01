@@ -6,12 +6,11 @@ export default function Experience() {
     <section id="experience" className="section">
       <div className="section-head">
         <div className="section-title">Field Experience</div>
-        <div className="section-count">03</div>
       </div>
       
       <div className="experience-item">
         <div className="exp-meta">
-          <span className="exp-date">Present</span>
+          <span className="exp-date">Sep 2026 — Present</span>
           <span className="exp-role">Technical Head, Cyber Security Club, Nirma University</span>
         </div>
         <p className="exp-desc">
@@ -21,14 +20,21 @@ export default function Experience() {
 
       <div className="experience-item">
         <div className="exp-meta">
-          <span className="exp-date">Jan 2026 — Present</span>
-          <span className="exp-role">Vulnerability Researcher, HackWithIndiaa VDP</span>
+          <span className="exp-date">Jan 2026</span>
+          <span className="exp-role">Vulnerability Disclosure Researcher, HackWithIndiaa (Certified VDP)</span>
         </div>
         <p className="exp-desc">
-          Identified and reported a P2/P3-severity vulnerability through HackWithIndiaa's Vulnerability Disclosure Program, certified by the program. Authored a formal report covering reproduction steps, risk assessment, and remediation — mirroring a real-world penetration testing deliverable.
+          Reported two valid vulnerabilities (rated P2 and P3) through HackWithIndiaa's certified VDP, with formal reports covering reproduction steps, CVSS-based risk assessment and remediation recommendations.
         </p>
-        <p className="exp-note">
-          *Also active on Bugcrowd.*
+      </div>
+
+      <div className="experience-item">
+        <div className="exp-meta">
+          <span className="exp-date">Sep 2025 — May 2026</span>
+          <span className="exp-role">Technical Team Member, GDG on Campus, Nirma University</span>
+        </div>
+        <p className="exp-desc">
+          Contributed to technical workshops, developer events and knowledge-sharing sessions; drafted partnership proposals and managed sponsor outreach.
         </p>
       </div>
     </section>

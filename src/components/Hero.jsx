@@ -14,6 +14,11 @@ export default function Hero() {
       </p>
       <span className="redact-hint">Click or focus a redacted line to declassify</span>
 
+      <p className="hero-open">
+        Third-year B.Tech CSE at Nirma University · Technical Head, Cyber Security Club.
+        Seeking a penetration testing / red team internship.
+      </p>
+
       <div className="hero-cta">
         <a href="#contact" className="cta-link">Initialize Contact</a>
         <span className="cta-dot">·</span>
