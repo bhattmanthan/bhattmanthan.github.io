@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MartiniAD Case File — Manthan Bhatt</title>
+<meta name="description" content="HackSmarter MartiniAD: three-hop Active Directory compromise from a null SMB session to a full NTDS dump via a leaked note, Kerberoasting and password reuse.">
+<meta property="og:title" content="HackSmarter: MartiniAD — Case File">
+<meta property="og:description" content="Null SMB → leaked note → Kerberoast → password reuse → NTDS dump.">
+<link rel="icon" href="/favicon.svg">
+<script>
+  // same theme logic as the main site's ThemeToggle
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+  } catch (e) {}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F4F0;--paper-dim:#ECEAE3;--ink:#14151A;--ink-soft:#4A4A47;--line:#C9C7BE;--stamp:#9C2B2B;--accent-muted:#6B6455}
+:root.dark{--paper:#1A1A18;--paper-dim:#232320;--ink:#EDEBE4;--ink-soft:#A8A69C;--line:#3A3935;--stamp:#D4645F;--accent-muted:#8C8778}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.6;transition:background-color .3s,color .3s}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+.mono{font-family:'IBM Plex Mono',monospace}
+code{font-family:'IBM Plex Mono',monospace;font-size:.86em;background:var(--paper-dim);padding:1px 5px;word-break:break-word}
+pre{background:var(--paper-dim);border:1px solid var(--line);padding:14px 16px;overflow-x:auto;margin:12px 0;font-size:12.5px;line-height:1.6}
+pre code{background:none;padding:0;font-size:inherit}
+.dim{color:var(--accent-muted)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.top a{text-decoration:none;color:var(--ink-soft)} .top a:hover{color:var(--ink)}
+.top button{background:none;border:0;color:var(--ink-soft);font:inherit;letter-spacing:inherit;cursor:pointer}
+
+/* header */
+header{padding:56px 0 36px;border-bottom:1px solid var(--line);position:relative}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-muted)}
+h1{font-family:'IBM Plex Serif',serif;font-size:clamp(30px,5vw,46px);line-height:1.15;margin:14px 0 14px;max-width:78%}
+.lede{color:var(--ink-soft);font-size:17px;max-width:640px}
+.stamp{position:absolute;top:58px;right:0;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--stamp);border:2px solid var(--stamp);padding:6px 12px;transform:rotate(5deg);text-transform:uppercase;opacity:.9;text-align:center;line-height:1.4}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-top:32px}
+.meta div{padding:12px 14px;border-right:1px solid var(--line)} .meta div:last-child{border-right:0}
+.meta b{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-muted);font-weight:500}
+.meta span{font-size:14px}
+
+/* sections */
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+h2{font-family:'IBM Plex Serif',serif;font-size:24px;font-weight:600;margin-bottom:18px;display:flex;gap:14px;align-items:baseline}
+h2 .n{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--stamp);letter-spacing:.1em}
+h3{font-family:'IBM Plex Serif',serif;font-size:19px;font-weight:600;margin:34px 0 12px}
+p{color:var(--ink-soft);margin:10px 0} p strong,li strong{color:var(--ink)}
+ul{padding-left:20px;color:var(--ink-soft)} li{margin:6px 0}
+
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin:8px 0 28px;align-items:stretch}
+.node{border:1px solid var(--line);padding:12px 8px;text-align:center;position:relative;background:var(--paper)}
+.node+.node{border-left:0}
+.node b{display:block;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink);word-break:break-all}
+.node i{display:block;font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-muted);margin-top:6px}
+.node.end{background:var(--ink)} .node.end b{color:var(--paper)} .node.end i{color:var(--paper);opacity:.7}
+.node:not(:last-child)::after{content:"→";position:absolute;right:-8px;top:50%;transform:translateY(-50%);background:var(--paper);color:var(--stamp);font-size:13px;z-index:1;line-height:1}
+
+/* tables */
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-muted);text-align:left;border-bottom:1.5px solid var(--ink);padding:9px 10px;font-weight:500;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:9px 10px;color:var(--ink-soft);vertical-align:top}
+td:first-child{color:var(--ink)}
+.ok{color:var(--stamp);font-family:'IBM Plex Mono',monospace;font-size:12px}
+
+/* reasoning loop */
+.loop{border:1px solid var(--line);margin:14px 0}
+.loop>div{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--line)}
+.loop>div:last-child{border-bottom:0}
+.loop dt{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-muted);padding:12px 14px;background:var(--paper-dim);border-right:1px solid var(--line)}
+.loop dd{padding:12px 14px;color:var(--ink-soft);font-size:15px;min-width:0}
+.loop dd pre{margin:6px 0 2px}
+.loop .res dt{color:var(--stamp)}
+
+.note{border-left:2px solid var(--stamp);background:var(--paper-dim);padding:12px 16px;margin:16px 0;font-size:15px;color:var(--ink-soft)}
+.note b{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--stamp);display:block;margin-bottom:4px;font-weight:500}
+
+figure{margin:20px 0;border:1px solid var(--line);background:var(--paper-dim)}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--accent-muted);padding:8px 12px;border-top:1px solid var(--line);text-transform:uppercase}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tags span{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.04em;border:1px solid var(--line);padding:4px 10px;color:var(--ink-soft)}
+footer{padding:32px 0 56px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:720px){
+  h1{max-width:100%}
+  .stamp{position:static;display:inline-block;margin-bottom:6px}
+  .meta{grid-template-columns:1fr 1fr} .meta div:nth-child(2){border-right:0} .meta div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .chain{grid-template-columns:1fr}
+  .node+.node{border-left:1px solid var(--line);border-top:0}
+  .node:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-8px;transform:translateX(-50%)}
+  .loop>div{grid-template-columns:1fr} .loop dt{border-right:0;border-bottom:1px solid var(--line);padding:8px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="top">
+  <a href="/#writeups">← Case files</a>
+  <button id="theme" aria-label="Toggle dark mode">[LIGHT]</button>
+</nav>
+
+<header>
+  <div class="stamp">Closed<br>Domain Owned</div>
+  <div class="kicker">Case 04 · HackSmarter · Active Directory</div>
+  <h1>MartiniAD: from a null SMB session to a full NTDS dump</h1>
+  <p class="lede">A Domain Controller falls in three hops. A note left on a share leaks a login, a weak service-account password cracks in seconds, and that same password is reused by a privileged user.</p>
+  <p class="dim" style="font-size:13.5px;margin-top:14px">Written with the help of AI from my own engagement notes. Passwords, hashes and flags are redacted.</p>
+  <div class="meta">
+    <div><b>Platform</b><span><a href="https://www.hacksmarter.org/courses/8da0b008-7692-4c3f-a861-b7a02a536e7b/take/martiniad" target="_blank" rel="noopener noreferrer">HackSmarter ↗</a></span></div>
+    <div><b>Scope</b><span>Black-box · Easy</span></div>
+    <div><b>Target</b><span class="mono" style="font-size:13px">DC01.dry.martini.bars</span></div>
+    <div><b>Outcome</b><span>Full domain compromise</span></div>
+  </div>
+</header>
+
+<section id="summary">
+  <h2><span class="n">01</span>Executive summary</h2>
+  <div class="chain" aria-label="Attack chain" style="grid-template-columns:repeat(4,1fr)">
+    <div class="node"><b>null SMB</b><i>start</i></div>
+    <div class="node"><b>mprice</b><i>note on share</i></div>
+    <div class="node"><b>ATHENA_SVC</b><i>Kerberoast</i></div>
+    <div class="node end"><b>athena.t0</b><i>pwd reuse → NTDS</i></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>From → To</th><th>Technique</th><th>Misconfiguration</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>anonymous → <b>mprice</b></td><td>Null SMB session, read a share</td><td>Null auth allowed; a <code>notes</code> share holds a plaintext credential</td></tr>
+      <tr><td>2</td><td>mprice → <b>ATHENA_SVC</b></td><td>Kerberoasting, offline crack</td><td>Service account with an SPN and a password found in <code>rockyou</code></td></tr>
+      <tr><td>3</td><td>ATHENA_SVC → <b>athena.t0</b></td><td>Password reuse across accounts</td><td>The same password protects a privileged user</td></tr>
+      <tr><td>4</td><td>athena.t0 → <b>domain</b></td><td>NTDS.dit dump</td><td>Admin rights on the DC, including the <code>krbtgt</code> hash</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="method">
+  <h2><span class="n">02</span>Methodology</h2>
+  <p>Each phase lists what I ran and what it returned.</p>
+
+  <h3>Phase 1 · Recon</h3>
+  <dl class="loop">
+    <div><dt>Action</dt><dd><code>rustscan</code> found nine open ports, but its follow-up nmap reported the host down (ping probes got no response). I re-ran service detection with host discovery disabled.<pre><code>nmap -sV -A -Pn -p53,88,135,139,389,445,464,593,636 &lt;target&gt;</code></pre></dd></div>
+    <div class="res"><dt>Result</dt><dd>DNS, Kerberos, RPC, LDAP/LDAPS, SMB → a Domain Controller (<code>DC01</code>, domain <code>DRY.MARTINI.BARS</code>, Windows Server 2025). SMB signing enabled but not required.</dd></div>
+  </dl>
+
+  <h3>Phase 2 · Unauthenticated access</h3>
+  <dl class="loop">
+        <div><dt>Action</dt><dd>
+      <ul>
+        <li>Anonymous LDAP bind → connects, but searches fail: <em>a successful bind must be completed</em>.</li>
+        <li>Null SMB → <strong>works</strong>. The share list includes a non-default <code>notes</code> share.</li>
+      </ul>
+      <pre><code>nxc smb &lt;target&gt; -u '' -p '' --shares
+smbclient //&lt;target&gt;/notes -U ''</code></pre></dd></div>
+    <div class="res"><dt>Result</dt><dd><code>notes.txt</code>: a to-do list ending with a line that reads <code>creds</code> followed by a username and password for <strong><code>mprice</code></strong>. It authenticates over LDAP.</dd></div>
+  </dl>
+
+  <h3>Phase 3 · Kerberoasting: mprice → ATHENA_SVC</h3>
+  <dl class="loop">
+        <div><dt>Action</dt><dd><pre><code>nxc ldap &lt;target&gt; -u mprice -p '&lt;pw&gt;' --kerberoasting output.txt
+hashcat -m 13100 output.txt /usr/share/wordlists/rockyou.txt</code></pre></dd></div>
+    <div class="res"><dt>Result</dt><dd>One roastable account, <strong><code>ATHENA_SVC</code></strong> (etype 23 ticket, <code>$krb5tgs$23$</code>). It cracked from <code>rockyou</code> in about a second. <code>krbtgt</code> was skipped as disabled.</dd></div>
+  </dl>
+
+  <h3>Phase 4 · Password reuse: ATHENA_SVC → athena.t0</h3>
+  <dl class="loop">
+    <div><dt>Action</dt><dd><code>ATHENA_SVC</code> was valid, but its only notable access was <code>READ,WRITE</code> on the <code>notes</code> share, with nothing new in it. I exported the six domain users as <code>mprice</code>, then tried the recovered password against each of them.<pre><code>nxc ldap &lt;target&gt; -u mprice -p '&lt;pw&gt;' --users-export users.txt
+nxc ldap &lt;target&gt; -u users.txt -p '&lt;ATHENA_SVC pw&gt;'</code></pre></dd></div>
+    <div class="res"><dt>Result</dt><dd><strong><code>athena.t0</code></strong> accepted the same password and NetExec flagged <code>(Pwn3d!)</code>, meaning administrative rights on the DC.</dd></div>
+  </dl>
+  <div class="note"><b>Analyst note</b>Trying one recovered password against every known user is cheap, and here it turned a low-value service account into an administrative one.</div>
+
+  <h3>Phase 5 · Domain compromise</h3>
+  <pre><code>nxc smb &lt;target&gt; -u 'athena.t0' -p '&lt;pw&gt;' --ntds</code></pre>
+  <p>Seven NTDS hashes dumped, including <code>Administrator</code>, <code>mprice</code>, <code>athena.t0</code>, <code>ATHENA_SVC</code>, the <code>DC01$</code> machine account and <strong><code>krbtgt</code></strong>. Holding the <code>krbtgt</code> hash is a full domain compromise: golden tickets are possible. The <code>athena.t0</code> and <code>ATHENA_SVC</code> NT hashes were identical, which independently confirms the reuse.</p>
+</section>
+
+<section id="attack">
+  <h2><span class="n">03</span>MITRE ATT&amp;CK mapping</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Technique</th><th>ID</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Network Service Discovery</td><td class="mono">T1046</td><td>rustscan, nmap</td></tr>
+      <tr><td>Network Share Discovery</td><td class="mono">T1135</td><td>Null SMB share listing</td></tr>
+      <tr><td>Unsecured Credentials: Credentials in Files</td><td class="mono">T1552.001</td><td><code>notes.txt</code></td></tr>
+      <tr><td>Domain Account Discovery</td><td class="mono">T1087.002</td><td>LDAP user export</td></tr>
+      <tr><td>Steal or Forge Kerberos Tickets: Kerberoasting</td><td class="mono">T1558.003</td><td>ATHENA_SVC</td></tr>
+      <tr><td>Brute Force: Password Cracking</td><td class="mono">T1110.002</td><td>hashcat, mode 13100</td></tr>
+      <tr><td>Brute Force: Password Spraying</td><td class="mono">T1110.003</td><td>One password, six users</td></tr>
+      <tr><td>Valid Accounts: Domain Accounts</td><td class="mono">T1078.002</td><td>athena.t0</td></tr>
+      <tr><td>OS Credential Dumping: NTDS</td><td class="mono">T1003.003</td><td><code>--ntds</code> on DC01</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="remediation">
+  <h2><span class="n">04</span>Root causes &amp; remediation</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Finding</th><th>Risk</th><th>Remediation</th></tr></thead>
+    <tbody>
+      <tr><td>Null SMB session allowed</td><td>Unauthenticated share access</td><td>Restrict anonymous access; set <code>RestrictNullSessAccess</code></td></tr>
+      <tr><td>Plaintext credential in a note on a share</td><td>Initial domain foothold</td><td>Never store credentials in files; use a secrets manager and scan shares for secrets</td></tr>
+      <tr><td>Kerberoastable account with a weak password</td><td>Offline cracking, no lockout</td><td>Use a gMSA or a 25+ character random password; enforce AES-only tickets</td></tr>
+      <tr><td>Same password on a service and a privileged user</td><td>Escalation to tier-0</td><td>Unique, random passwords per account; detect reuse by comparing NT hashes</td></tr>
+      <tr><td>Privileged account with a human-chosen password</td><td>Full domain compromise</td><td>Long random passwords, restricted logon, and alerting on NTDS access (DRSUAPI / VSS)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="lessons">
+  <h2><span class="n">05</span>Lessons</h2>
+  <ul>
+    <li><strong>Try null sessions on every protocol.</strong> LDAP refused the anonymous search, but SMB gave the foothold.</li>
+    <li><strong>A low-value account can still pay off.</strong> ATHENA_SVC had no interesting access, but its password opened the privileged account.</li>
+    <li><strong>Reuse is the chain.</strong> Each hop here was one weak secret: a note, a crackable password, a reused password.</li>
+    <li><strong>Check hashes after the dump.</strong> Identical NT hashes expose reuse that a name-based review misses.</li>
+  </ul>
+  <h3>Skills demonstrated</h3>
+  <div class="tags">
+    <span>AD enumeration</span><span>SMB / LDAP</span><span>Kerberoasting</span><span>hashcat</span><span>Password spraying</span><span>NTDS dumping</span><span>NetExec</span><span>Remediation</span>
+  </div>
+</section>
+
+<section id="more">
+  <h2><span class="n">06</span>More case files</h2>
+  <ul>
+    <li><a href="/writeups/kitsune/">HackSmarter: Kitsune</a> · <a href="https://medium.com/@antisocialstare/hacksmarter-kitsune-from-a-guest-share-to-domain-admin-8628fe019b98" target="_blank" rel="noopener noreferrer">Medium ↗</a></li>
+    <li><a href="/writeups/gitoops/">HackSmarter: GitOops</a> · <a href="https://medium.com/@antisocialstare/hacksmarter-gitoops-from-a-public-terraform-repo-to-root-via-atlantis-000070a6bc7d" target="_blank" rel="noopener noreferrer">Medium ↗</a></li>
+    <li><a href="/writeups/attacktive-directory/">TryHackMe: Attacktive Directory</a> · <a href="https://medium.com/@antisocialstare/tryhackme-attacktive-directory-writeup-a061dd62cedf" target="_blank" rel="noopener noreferrer">Medium ↗</a></li>
+    <li><a href="/writeups/grep/">TryHackMe: Grep</a> · <a href="https://medium.com/@antisocialstare/tryhackme-grep-from-a-tls-certificate-to-a-file-upload-foothold-57284a1a7d32" target="_blank" rel="noopener noreferrer">Medium ↗</a></li>
+  </ul>
+</section>
+
+<footer>
+  <span>Flags, secrets and hashes redacted · Written with AI assistance</span>
+  <a href="/#writeups">← Back to case files</a>
+</footer>
+
+</div>
+<script>
+  var b = document.getElementById('theme'), r = document.documentElement;
+  function label(){ b.textContent = r.classList.contains('dark') ? '[DARK]' : '[LIGHT]'; }
+  label();
+  b.onclick = function(){ var d = r.classList.toggle('dark'); try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch(e){} label(); };
+</script>
+</body>
+</html>

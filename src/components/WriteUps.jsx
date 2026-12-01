@@ -9,16 +9,22 @@ const writeups = [
     link: "/writeups/gitoops/",
   },
   {
+    title: "TryHackMe: Attacktive Directory",
+    hook: "Full AD chain from Kerberos enumeration to DCSync and Pass-the-Hash.",
+    tags: "AS-REP Roasting · DCSync · Pass-the-Hash",
+    link: "/writeups/attacktive-directory/",
+  },
+  {
     title: "HackSmarter: Kitsune",
     hook: "Six-hop AD compromise from an anonymous guest to Domain Admin.",
     tags: "ADCS ESC13 · DPAPI · gMSA · Backup Operators",
     link: "/writeups/kitsune/",
   },
   {
-    title: "TryHackMe: Attacktive Directory",
-    hook: "Full AD chain from Kerberos enumeration to DCSync and Pass-the-Hash.",
-    tags: "AS-REP Roasting · DCSync · Pass-the-Hash",
-    link: "/writeups/attacktive-directory/",
+    title: "HackSmarter: MartiniAD",
+    hook: "Three hops from a null SMB session to a full NTDS dump: a leaked note, Kerberoasting and password reuse.",
+    tags: "Kerberoasting · Password reuse · NTDS",
+    link: "/writeups/martiniad/",
   },
   {
     title: "TryHackMe: Grep",
@@ -33,13 +39,13 @@ export default function WriteUps() {
     <section id="writeups" className="section">
       <div className="section-head">
         <div className="section-title">Case Files — Write-Ups</div>
-        <div className="section-count">{String(writeups.length).padStart(2, '0')} on file</div>
+        <div className="section-count">{String(writeups.length).padStart(2, '0')} on file · hardest to easiest</div>
       </div>
 
       <div className="row-list">
         {writeups.map((wu, i) => (
           <a href={wu.link} className="row" key={wu.title}>
-            <span className="row-num">Case {String(writeups.length - i).padStart(2, '0')}</span>
+            <span className="row-num">Case {String(i + 1).padStart(2, '0')}</span>
             <span className="row-main">
               <span className="row-title">{wu.title}</span>
               <span className="row-hook">{wu.hook}</span>
