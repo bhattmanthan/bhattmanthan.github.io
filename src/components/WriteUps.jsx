@@ -21,6 +21,12 @@ const writeups = [
     link: "/writeups/kitsune/",
   },
   {
+    title: "HackSmarter: Arasaka",
+    hook: "Four-hop AD compromise: two ACL edges and a Kerberoast lead to the only account allowed to abuse an ESC1 template.",
+    tags: "Kerberoasting · ACL abuse · ADCS ESC1",
+    link: "/writeups/arasaka/",
+  },
+  {
     title: "HackSmarter: MartiniAD",
     hook: "Three hops from a null SMB session to a full NTDS dump: a leaked note, Kerberoasting and password reuse.",
     tags: "Kerberoasting · Password reuse · NTDS",
