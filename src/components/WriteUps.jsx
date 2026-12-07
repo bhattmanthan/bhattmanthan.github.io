@@ -3,12 +3,6 @@ import './Exhibits.css';
 
 const writeups = [
   {
-    title: "HackSmarter: Edge",
-    hook: "A relay of credentials, not an exploit: browser memory, a kiosk escape and a PuTTY config end in local admin.",
-    tags: "Edge memory · Kiosk escape · Credential reuse",
-    link: "/writeups/edge/",
-  },
-  {
     title: "HackSmarter: GitOops",
     hook: "Public Terraform state to root: a leaked SSH key and an Atlantis bot that applies any pull request.",
     tags: "Terraform state · Gitea · Atlantis · Cloud misconfig",
@@ -19,6 +13,12 @@ const writeups = [
     hook: "Full AD chain from Kerberos enumeration to DCSync and Pass-the-Hash.",
     tags: "AS-REP Roasting · DCSync · Pass-the-Hash",
     link: "/writeups/attacktive-directory/",
+  },
+  {
+    title: "HackSmarter: Edge",
+    hook: "A relay of credentials, not an exploit: browser memory, a kiosk escape and a PuTTY config end in local admin.",
+    tags: "Edge memory · Kiosk escape · Credential reuse",
+    link: "/writeups/edge/",
   },
   {
     title: "HackSmarter: Kitsune",
