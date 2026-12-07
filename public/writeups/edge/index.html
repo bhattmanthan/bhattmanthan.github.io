@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge Case File — Manthan Bhatt</title>
+<meta name="description" content="HackSmarter Edge: no exploits, just a relay of credentials. A browser's memory, a kiosk escape and a PuTTY config hand over local admin.">
+<meta property="og:title" content="HackSmarter: Edge — Case File">
+<meta property="og:description" content="Edge process memory → kiosk escape → plaintext PuTTY config → local admin.">
+<meta property="og:image" content="https://portfolio.bhattmanthan.dev/writeups/edge/img/01-vdi-portal.png">
+<link rel="icon" href="/favicon.svg">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+  } catch (e) {}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F4F0;--paper-dim:#ECEAE3;--ink:#14151A;--ink-soft:#4A4A47;--line:#C9C7BE;--stamp:#9C2B2B;--accent-muted:#6B6455}
+:root.dark{--paper:#1A1A18;--paper-dim:#232320;--ink:#EDEBE4;--ink-soft:#A8A69C;--line:#3A3935;--stamp:#D4645F;--accent-muted:#8C8778}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.65;transition:background-color .3s,color .3s}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+.mono{font-family:'IBM Plex Mono',monospace}
+code{font-family:'IBM Plex Mono',monospace;font-size:.86em;background:var(--paper-dim);padding:1px 5px;word-break:break-word}
+pre{background:var(--paper-dim);border:1px solid var(--line);padding:14px 16px;overflow-x:auto;margin:12px 0;font-size:12.5px;line-height:1.6}
+pre code{background:none;padding:0;font-size:inherit}
+.dim{color:var(--accent-muted)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.top a{text-decoration:none;color:var(--ink-soft)} .top a:hover{color:var(--ink)}
+.top button{background:none;border:0;color:var(--ink-soft);font:inherit;letter-spacing:inherit;cursor:pointer}
+
+header{padding:56px 0 8px}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-muted)}
+h1{font-family:'IBM Plex Serif',serif;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:14px 0;max-width:20ch}
+.lede{color:var(--ink-soft);font-size:17px;max-width:620px}
+.facts{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent-muted);margin-top:18px;letter-spacing:.04em}
+.facts span+span::before{content:" · "}
+
+/* the relay: signature element */
+.relay{margin:40px 0 8px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+.leg{padding:18px 16px 18px 0;position:relative;border-right:1px dashed var(--line);margin-right:16px}
+.leg:last-child{border-right:0;margin-right:0}
+.leg .who{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px}
+.leg .how{font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.45}
+.leg .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-muted);display:block;margin-bottom:6px}
+.leg.end .who{color:var(--stamp)}
+.leg::after{content:"→";position:absolute;right:-10px;top:50%;transform:translateY(-50%);background:var(--paper);color:var(--accent-muted);font-family:'IBM Plex Mono',monospace;padding:2px 0;transition:background-color .3s}
+.leg:last-child::after{display:none}
+.verdict{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--stamp);letter-spacing:.1em;text-transform:uppercase;padding:10px 0 0}
+
+h2{font-family:'IBM Plex Serif',serif;font-size:26px;margin:0 0 14px}
+section{padding:48px 0 0}
+p{margin:0 0 14px;max-width:70ch}
+
+/* hop dossier: two columns, margin card + story */
+.hop{display:grid;grid-template-columns:230px 1fr;gap:32px;padding:36px 0;border-top:1px solid var(--line)}
+.card{font-size:13px;align-self:start;position:sticky;top:16px}
+.card .num{font-family:'IBM Plex Serif',serif;font-size:56px;line-height:1;color:var(--line);font-weight:700}
+.card h3{font-family:'IBM Plex Serif',serif;font-size:19px;line-height:1.25;margin:6px 0 14px}
+.card dl{border-top:1px solid var(--line)}
+.card dt{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-muted);margin-top:10px}
+.card dd{color:var(--ink-soft)}
+.story h4{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-muted);margin:22px 0 6px;font-weight:500}
+.story h4:first-child{margin-top:0}
+figure{margin:16px 0}
+figure img{display:block;max-width:100%;border:1px solid var(--line)}
+figcaption{font-size:12.5px;color:var(--accent-muted);margin-top:6px;font-family:'IBM Plex Mono',monospace}
+.side{border-left:3px solid var(--stamp);padding:2px 0 2px 14px;margin:16px 0;color:var(--ink-soft);font-size:14.5px;max-width:66ch}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+th{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-muted);font-weight:500}
+td:first-child{font-family:'IBM Plex Mono',monospace;font-size:13px;white-space:nowrap;padding-right:18px}
+ul.plain{margin:0 0 14px 20px;max-width:70ch} ul.plain li{margin-bottom:6px}
+
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:56px;padding:22px 0 48px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--accent-muted)}
+footer a{text-decoration:none} footer a:hover{color:var(--ink)}
+
+@media(max-width:760px){
+ h1{max-width:none}
+ .relay{grid-template-columns:1fr 1fr}
+ .leg:nth-child(2){border-right:0;margin-right:0}
+ .leg:nth-child(2)::after{display:none}
+ .hop{grid-template-columns:1fr;gap:12px}
+ .card{position:static}
+ .card .num{font-size:40px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="top">
+  <a href="/#writeups">← Case files</a>
+  <button id="theme" aria-label="Toggle dark mode">[LIGHT]</button>
+</nav>
+
+<header>
+  <div class="kicker">HackSmarter · Windows · Credential reuse</div>
+  <h1>Edge: a relay of credentials, not a single exploit</h1>
+  <p class="lede">Starting from one low-privilege account on a manufacturing file server, every next identity was already sitting somewhere on the box: in a browser's memory, in a kiosk profile, in a PuTTY script. Four accounts, three handoffs, local admin at the end.</p>
+  <p class="facts"><span>Easy</span><span>Black-box with a starting credential</span><span>Target: VANTARAOPS</span><span>Outcome: local Administrator</span></p>
+  <p class="dim" style="font-size:13.5px;margin-top:12px">Written with the help of AI from my own engagement notes. All passwords and the flag are redacted.</p>
+
+  <div class="relay" aria-label="Credential relay">
+    <div class="leg"><span class="tag">Given</span><div class="who">jmorris</div><div class="how">Starting credential. SMB read/write, WinRM shell.</div></div>
+    <div class="leg"><span class="tag">Edge process memory</span><div class="who">svc_vdi</div><div class="how">Saved browser login recovered from <code>msedge.exe</code>.</div></div>
+    <div class="leg"><span class="tag">Kiosk profile</span><div class="who">svc_vdi_mgmt</div><div class="how">Cleartext in a <code>putty.conf</code> script.</div></div>
+    <div class="leg end"><span class="tag">Pwn3d!</span><div class="who">Administrator</div><div class="how"><code>svc_vdi_mgmt</code> is local admin. Root flag read.</div></div>
+  </div>
+  <div class="verdict">Closed · local admin · no CVE required</div>
+</header>
+
+<section id="recon">
+  <h2>Surface</h2>
+  <p>Only three ports answered: SMB (445), WinRM (5985) and a filtered high port. NetExec reported the host as <code>VANTARAOPS</code>, Windows 11 / Server 2025, with SMB signing not required. The starting account could read and write one non-default share, <code>VantaraOps</code>, and nothing else.</p>
+  <p>The share held scripts, logs, reports, and a stack of plant paperwork. I pulled all of it down with <code>recurse ON</code>, <code>prompt OFF</code>, <code>mget *</code>, and three files turned out to matter:</p>
+  <ul class="plain">
+    <li><b>HR/org_chart.txt</b> gave me 35 usernames. I sprayed the starting password across all of them once; only <code>jmorris</code> accepted it, so there was no easy reuse.</li>
+    <li><b>IT/helpdesk_log.txt</b> and <b>password_policy.txt</b> named <code>svc_backup</code> (weak password) and <code>asrep_svc</code> (pre-auth disabled) as known-bad. They were tempting, but the chain below never needed them.</li>
+    <li><b>IT/network_notes.txt</b> confirmed WinRM is open to "selected users", which is why <code>jmorris</code> got a shell and later accounts didn't.</li>
+  </ul>
+</section>
+
+<div class="hop">
+  <aside class="card">
+    <div class="num">01</div>
+    <h3>jmorris reads his own desktop</h3>
+    <dl>
+      <dt>Identity</dt><dd><code>jmorris</code>, Production Supervisor</dd>
+      <dt>Channel</dt><dd>Evil-WinRM (5985)</dd>
+      <dt>Yield</dt><dd>A lead: Edge is running, and the user's own notes leak a service account</dd>
+    </dl>
+  </aside>
+  <div class="story">
+    <h4>What I did</h4>
+    <p>Evil-WinRM as <code>jmorris</code>. Two things stood out. A draft email to the plant manager complained that someone had written <code>svc_backup</code> credentials on a sticky note by the break-room kiosk, and called the password "terrible". (My first note had a typo for it; the email is the authoritative record.) And <code>Get-Process</code> showed a full set of <code>msedge.exe</code> processes in session 1, meaning a signed-in user with a live browser.</p>
+    <figure><img src="img/07-sticky-note-email-redacted.png" alt="email draft mentioning svc_backup credentials on a sticky note, password redacted" loading="lazy"><figcaption>The draft email. Password redacted.</figcaption></figure>
+    <figure><img src="img/03-edge-processes.png" alt="Get-Process output with eight msedge processes highlighted" loading="lazy"><figcaption>Eight <code>msedge</code> processes, all in session 1.</figcaption></figure>
+    <h4>Why it worked</h4>
+    <p>People narrate their own security problems in plain text, and an interactive session leaves a live browser to read from.</p>
+  </div>
+</div>
+
+<div class="hop">
+  <aside class="card">
+    <div class="num">02</div>
+    <h3>Reading Edge's memory for saved logins</h3>
+    <dl>
+      <dt>From</dt><dd><code>jmorris</code></dd>
+      <dt>Tool</dt><dd>EdgeSnapper, live-memory path</dd>
+      <dt>Yield</dt><dd><code>svc_vdi</code> and <code>sburns</code>, plus stale <code>jmorris</code> passwords</dd>
+    </dl>
+  </aside>
+  <div class="story">
+    <h4>What I did</h4>
+    <p>EdgeSnapper's live path finds <code>msedge.exe</code>, takes a process snapshot (<code>PssCaptureSnapshot</code>), walks the snapshot's writable regions and regex-matches credential-looking pairs. Nothing is written to disk. I cross-compiled it on Linux with static MinGW so it would run without runtime DLLs:</p>
+    <pre><code>x86_64-w64-mingw32-g++ edgeSnapper.cpp -o edgeSnapper.exe \
+  -static -static-libgcc -static-libstdc++ -ldbghelp -lpsapi</code></pre>
+    <p>Getting the binary onto the host was the annoying part. Evil-WinRM's <code>upload</code> failed with HTTP 400 on both relative and absolute paths, so I served it from <code>python3 -m http.server</code> and pulled it down with <code>Invoke-WebRequest</code> instead.</p>
+    <figure><img src="img/02-staging-edgesnapper.png" alt="Invoke-WebRequest pulling edgeSnapper.exe onto the Desktop" loading="lazy"><figcaption>Staging over HTTP after <code>upload</code> kept returning 400.</figcaption></figure>
+    <p>Run against Edge, it printed five saved credentials: three old passwords for <code>jmorris</code>, one for <code>svc_vdi</code>, and one for <code>sburns</code>.</p>
+    <h4>Why it worked</h4>
+    <p>The Windows Hello and "reveal password" prompts only protect the UI. Once a user is signed in, the secrets exist in readable process memory, and a same-user process can read it.</p>
+    <div class="side">Worth knowing: the tool's README says Microsoft changed this behaviour after public reporting. On this box it still worked, so patch level and Edge version are worth checking before anyone relies on "it's fixed".</div>
+  </div>
+</div>
+
+<div class="hop">
+  <aside class="card">
+    <div class="num">03</div>
+    <h3>Kiosk portal to a command prompt</h3>
+    <dl>
+      <dt>From</dt><dd><code>svc_vdi</code></dd>
+      <dt>Channel</dt><dd>"Plant Operations VDI" remote-desktop portal</dd>
+      <dt>Yield</dt><dd>A shell inside the kiosk and a config file with a password in it</dd>
+    </dl>
+  </aside>
+  <div class="story">
+    <h4>What I did</h4>
+    <p><code>svc_vdi</code> was refused by WinRM, but its credentials were good for the kiosk's remote-desktop portal. The session dropped me into a locked-down desktop. Its support section had a link; following it until a real browser session opened (re-entering the credentials if prompted) gave me a window with an address bar. Typing the path to the command interpreter there launched it.</p>
+    <pre><code>C:\windows\system32\cmd.exe</code></pre>
+    <figure><img src="img/01-vdi-portal.png" alt="Plant Operations VDI sign-in page" loading="lazy"><figcaption>The kiosk portal.</figcaption></figure>
+    <p>From that prompt, <code>tree /f</code> on the profile showed two oddities: a <code>cmd.exe</code> sitting in Downloads, and a <code>putty.conf</code> in Documents.</p>
+    <figure><img src="img/04-kiosk-profile-tree.png" alt="tree /f output of the svc_vdi profile showing putty.conf and cmd.exe" loading="lazy"><figcaption>The profile tree. <code>putty.conf</code> is the interesting file.</figcaption></figure>
+    <h4>Why it worked</h4>
+    <p>A kiosk is only a kiosk until something in it can open a file dialog, a browser, or a path box. Any one of them is a way out. The <code>putty.conf</code> then turned that way out into a credential.</p>
+  </div>
+</div>
+
+<div class="hop">
+  <aside class="card">
+    <div class="num">04</div>
+    <h3>A PuTTY script with the password inline</h3>
+    <dl>
+      <dt>From</dt><dd><code>svc_vdi</code> shell</dd>
+      <dt>Identity</dt><dd><code>svc_vdi_mgmt</code></dd>
+      <dt>Result</dt><dd>Local admin over SMB, shell over WinRM, root flag</dd>
+    </dl>
+  </aside>
+  <div class="story">
+    <h4>What I did</h4>
+    <p><code>putty.conf</code> is a PowerShell script that registers a saved PuTTY session named <code>VDI-MGMT</code> (SSH to an internal host as <code>svc_vdi_mgmt</code>). The last <code>Set-ItemProperty</code> writes the password into the registry value in cleartext.</p>
+    <figure><img src="img/05-putty-conf-redacted.png" alt="putty.conf contents with the password redacted" loading="lazy"><figcaption>The script. Password redacted.</figcaption></figure>
+    <p>One NetExec check told me what that account was worth:</p>
+    <pre><code>nxc smb $target -u svc_vdi_mgmt -p '&lt;redacted&gt;'
+SMB  10.0.20.49  445  VANTARAOPS  [+] VantaraOps\svc_vdi_mgmt:&lt;redacted&gt; (Pwn3d!)</code></pre>
+    <p><code>Pwn3d!</code> means local administrator. Evil-WinRM then worked, and the root flag was on the Administrator's desktop.</p>
+    <figure><img src="img/06-root-flag-redacted.png" alt="Evil-WinRM listing the Administrator desktop and reading root.txt, flag redacted" loading="lazy"><figcaption>Administrator's desktop. Flag redacted.</figcaption></figure>
+    <h4>Why it worked</h4>
+    <p>The management account was a convenience for whoever had to SSH out of the kiosk, and its credentials lived next to the thing it was used for. It was also an administrator on the host the kiosk lives on.</p>
+  </div>
+</div>
+
+<section id="break">
+  <h2>Where to break the relay</h2>
+  <p>Each handoff has a control that would have cut it. Fixing any one of them ends the chain at that hop.</p>
+  <table>
+    <tr><th>Handoff</th><th>What leaked</th><th>Control that cuts it</th></tr>
+    <tr><td>Lead: svc_backup</td><td>Password on a sticky note, mentioned in an email draft</td><td>Remove written credentials; rotate on exposure; enforce the stated 12/16-character policy.</td></tr>
+    <tr><td>→ svc_vdi</td><td>Saved logins readable from <code>msedge.exe</code></td><td>Don't save service-account passwords in a browser; Credential Guard and EDR rules on handle access to browser processes; keep Edge current.</td></tr>
+    <tr><td>→ svc_vdi_mgmt</td><td>Cleartext password in <code>putty.conf</code></td><td>Key-based SSH or a vault; never write passwords into registry-import scripts; kiosk profile should contain no config files at all.</td></tr>
+    <tr><td>→ Administrator</td><td>Management account is local admin</td><td>Least privilege: a kiosk-management account should not administer the host it runs on. Tier the account and restrict where it can log on.</td></tr>
+  </table>
+  <p class="dim" style="font-size:14px">Also worth fixing: kiosk escape paths (browser address bar, support links), and anonymous IPC$ access "for legacy scan compatibility", which the network notes admit to.</p>
+</section>
+
+<section id="detect">
+  <h2>What a defender could have seen</h2>
+  <ul class="plain">
+    <li>A non-browser process opening <code>msedge.exe</code> with read access, followed by snapshot APIs (<code>PssCaptureSnapshot</code>) against it.</li>
+    <li>A new unsigned binary dropped in a user's Desktop, fetched by <code>Invoke-WebRequest</code> from an unfamiliar address on port 8888.</li>
+    <li>An interactive <code>cmd.exe</code> launched from a browser or kiosk session account.</li>
+    <li>A service account authenticating to SMB and WinRM from a host it has never used before.</li>
+  </ul>
+</section>
+
+<section id="lessons">
+  <h2>Takeaways</h2>
+  <ul class="plain">
+    <li>Read what's already on the box before running tools on it. The first lead here was a paragraph in an email draft.</li>
+    <li>A refused WinRM login doesn't mean a dead credential. <code>svc_vdi</code> was useless on 5985 and the key to the kiosk.</li>
+    <li>When a tool fails (here, <code>upload</code>), change the transport, not the goal.</li>
+    <li>The cleanest fix to a relay is shortening it. Four accounts shared three secrets' worth of storage mistakes; none of them is exotic.</li>
+  </ul>
+</section>
+
+<footer>
+  <span>Flags and passwords redacted · Written with AI assistance</span>
+  <a href="/#writeups">← Back to case files</a>
+</footer>
+
+</div>
+<script>
+  var b = document.getElementById('theme'), r = document.documentElement;
+  function label(){ b.textContent = r.classList.contains('dark') ? '[DARK]' : '[LIGHT]'; }
+  label();
+  b.onclick = function(){ var d = r.classList.toggle('dark'); try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch(e){} label(); };
+</script>
+</body>
+</html>
