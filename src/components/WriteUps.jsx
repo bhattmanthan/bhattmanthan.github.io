@@ -15,16 +15,22 @@ const writeups = [
     link: "/writeups/attacktive-directory/",
   },
   {
+    title: "HackSmarter: ShadowGate",
+    hook: "Two rockyou passwords, then the domain controller is coerced into vouching for me to its own certificate authority.",
+    tags: "AS-REP · Targeted Kerberoast · ADCS ESC8 · PetitPotam",
+    link: "/writeups/shadowgate/",
+  },
+  {
+    title: "HackSmarter: New Hire",
+    hook: "An onboarding password on a guest share, a KeePass file on the IT share, and a SQL grant that runs commands as the admin.",
+    tags: "Password spray · KeePass · Chisel · MSSQL impersonation",
+    link: "/writeups/new-hire/",
+  },
+  {
     title: "HackSmarter: Edge",
     hook: "A relay of credentials, not an exploit: browser memory, a kiosk escape and a PuTTY config end in local admin.",
     tags: "Edge memory · Kiosk escape · Credential reuse",
     link: "/writeups/edge/",
-  },
-  {
-    title: "HackSmarter: Kitsune",
-    hook: "Six-hop AD compromise from an anonymous guest to Domain Admin.",
-    tags: "ADCS ESC13 · DPAPI · gMSA · Backup Operators",
-    link: "/writeups/kitsune/",
   },
   {
     title: "HackSmarter: Arasaka",
@@ -39,6 +45,12 @@ const writeups = [
     link: "/writeups/martiniad/",
   },
   {
+    title: "HackSmarter: Kitsune",
+    hook: "Six-hop AD compromise from an anonymous guest to Domain Admin.",
+    tags: "ADCS ESC13 · DPAPI · gMSA · Backup Operators",
+    link: "/writeups/kitsune/",
+  },
+  {
     title: "TryHackMe: Grep",
     hook: "OSINT to web foothold: a leaked API key, then a JPEG/PHP polyglot past the upload filter.",
     tags: "OSINT · File upload bypass · Burp Suite",
@@ -51,7 +63,7 @@ export default function WriteUps() {
     <section id="writeups" className="section">
       <div className="section-head">
         <div className="section-title">Case Files — Write-Ups</div>
-        <div className="section-count">{String(writeups.length).padStart(2, '0')} on file · hardest to easiest</div>
+        <div className="section-count">{String(writeups.length).padStart(2, '0')} on file · hardest to easiest, newest first</div>
       </div>
 
       <div className="row-list">
