@@ -62,7 +62,7 @@
 <h4>Known</h4><div>One IP.</div><h4>Action</h4><div><div class="term"><div class="bar"><span>recon</span><button class="cp">copy</button></div><pre><code>rustscan -a &lt;target&gt; -- -sC -sV -A</code></pre></div></div><div class="why"><b>Result</b>53, 80 (IIS 10.0), 88, 135, 139, 389, 445, 464, 593, 636, 3268/9, 3389, 5985, 9389 → a Domain Controller for <code>spookysec.local</code>, host <code>AttacktiveDirectory.spookysec.local</code>. SMB signing required.</div>
 </div></div><div class="hop" id="h2" data-hop="2"><div class="side"><div class="n">02</div><div class="via">SMB / NetBIOS enumeration</div></div><div><h3>SMB / NetBIOS enumeration</h3>
 <div class="term"><div class="bar"><span>smb / netbios enumeration</span><button class="cp">copy</button></div><pre><code>enum4linux &lt;target&gt;</code></pre></div>
-<figure><img alt="enum4linux output showing domain name THM-AD and the domain SID" loading="lazy" src="img/enum4linux-domain.png"/><figcaption>Fig. 1 · enum4linux: NetBIOS domain THM-AD</figcaption></figure>
+<figure><img width="956" height="156" alt="enum4linux output showing domain name THM-AD and the domain SID" loading="lazy" src="img/enum4linux-domain.png"/><figcaption>Fig. 1 · enum4linux: NetBIOS domain THM-AD</figcaption></figure>
 </div></div><div class="hop" id="h3" data-hop="3"><div class="side"><div class="n">03</div><div class="via">Kerberos user enumeration</div></div><div><h3>Kerberos user enumeration</h3>
 <h4>Hypothesis</h4><div>Kerberos answers differently for valid and invalid usernames, so a wordlist can be checked without any credentials.</div><h4>Action</h4><div><div class="term"><div class="bar"><span>kerberos user enumeration</span><button class="cp">copy</button></div><pre><code>kerbrute userenum -d spookysec.local --dc AttacktiveDirectory.spookysec.local users.txt</code></pre></div></div><div class="why"><b>Result</b>23,105 names tested, 11 hits (7 unique accounts once case variants are removed): <code>james</code>, <code>svc-admin</code>, <code>robin</code>, <code>darkstar</code>, <code>administrator</code>, <code>backup</code>, <code>paradox</code>. Kerbrute also flagged that <strong><code>svc-admin</code> has no pre-auth required</strong> and dumped its AS-REP on the spot.</div>
 </div></div><div class="hop" id="h4" data-hop="4"><div class="side"><div class="n">04</div><div class="via">AS-REP roast and crack</div></div><div><h3>AS-REP roast and crack</h3>
@@ -124,6 +124,7 @@
 <section id="more"><span class="eyebrow">Keep reading</span><h2>More case files</h2>
 
 <ul>
+<li><a href="/writeups/shadowgate/">HackSmarter: ShadowGate</a></li>
 <li><a href="/writeups/martiniad/">HackSmarter: MartiniAD</a></li>
 <li><a href="/writeups/gitoops/">HackSmarter: GitOops</a> · <a href="https://medium.com/@antisocialstare/hacksmarter-gitoops-from-a-public-terraform-repo-to-root-via-atlantis-000070a6bc7d" rel="noopener noreferrer" target="_blank">Medium ↗</a></li>
 <li><a href="/writeups/kitsune/">HackSmarter: Kitsune</a> · <a href="https://medium.com/@antisocialstare/hacksmarter-kitsune-from-a-guest-share-to-domain-admin-8628fe019b98" rel="noopener noreferrer" target="_blank">Medium ↗</a></li>

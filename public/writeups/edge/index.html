@@ -60,8 +60,8 @@
 </dl></div><div><h3>jmorris reads his own desktop</h3>
 <h4>What I did</h4>
 <p>Evil-WinRM as <code>jmorris</code>. Two things stood out. A draft email to the plant manager complained that someone had written <code>svc_backup</code> credentials on a sticky note by the break-room kiosk, and called the password "terrible". (My first note had a typo for it; the email is the authoritative record.) And <code>Get-Process</code> showed a full set of <code>msedge.exe</code> processes in session 1, meaning a signed-in user with a live browser.</p>
-<figure><img alt="email draft mentioning svc_backup credentials on a sticky note, password redacted" loading="lazy" src="img/07-sticky-note-email-redacted.png"/><figcaption>The draft email. Password redacted.</figcaption></figure>
-<figure><img alt="Get-Process output with eight msedge processes highlighted" loading="lazy" src="img/03-edge-processes.png"/><figcaption>Eight <code>msedge</code> processes, all in session 1.</figcaption></figure>
+<figure><img width="851" height="362" alt="email draft mentioning svc_backup credentials on a sticky note, password redacted" loading="lazy" src="img/07-sticky-note-email-redacted.png"/><figcaption>The draft email. Password redacted.</figcaption></figure>
+<figure><img width="760" height="985" alt="Get-Process output with eight msedge processes highlighted" loading="lazy" src="img/03-edge-processes.png"/><figcaption>Eight <code>msedge</code> processes, all in session 1.</figcaption></figure>
 <h4>Why it worked</h4>
 <p>People narrate their own security problems in plain text, and an interactive session leaves a live browser to read from.</p>
 </div></div>
@@ -75,7 +75,7 @@
 <div class="term"><div class="bar"><span>svc_vdi</span><button class="cp">copy</button></div><pre><code>x86_64-w64-mingw32-g++ edgeSnapper.cpp -o edgeSnapper.exe \
   -static -static-libgcc -static-libstdc++ -ldbghelp -lpsapi</code></pre></div>
 <p>Getting the binary onto the host was the annoying part. Evil-WinRM's <code>upload</code> failed with HTTP 400 on both relative and absolute paths, so I served it from <code>python3 -m http.server</code> and pulled it down with <code>Invoke-WebRequest</code> instead.</p>
-<figure><img alt="Invoke-WebRequest pulling edgeSnapper.exe onto the Desktop" loading="lazy" src="img/02-staging-edgesnapper.png"/><figcaption>Staging over HTTP after <code>upload</code> kept returning 400.</figcaption></figure>
+<figure><img width="959" height="381" alt="Invoke-WebRequest pulling edgeSnapper.exe onto the Desktop" loading="lazy" src="img/02-staging-edgesnapper.png"/><figcaption>Staging over HTTP after <code>upload</code> kept returning 400.</figcaption></figure>
 <p>Run against Edge, it printed five saved credentials: three old passwords for <code>jmorris</code>, one for <code>svc_vdi</code>, and one for <code>sburns</code>.</p>
 <h4>Why it worked</h4>
 <p>The Windows Hello and "reveal password" prompts only protect the UI. Once a user is signed in, the secrets exist in readable process memory, and a same-user process can read it.</p>
@@ -89,9 +89,9 @@
 <h4>What I did</h4>
 <p><code>svc_vdi</code> was refused by WinRM, but its credentials were good for the kiosk's remote-desktop portal. The session dropped me into a locked-down desktop. Its support section had a link; following it until a real browser session opened (re-entering the credentials if prompted) gave me a window with an address bar. Typing the path to the command interpreter there launched it.</p>
 <div class="term"><div class="bar"><span>svc_vdi_mgmt</span><button class="cp">copy</button></div><pre><code>C:\windows\system32\cmd.exe</code></pre></div>
-<figure><img alt="Plant Operations VDI sign-in page" loading="lazy" src="img/01-vdi-portal.png"/><figcaption>The kiosk portal.</figcaption></figure>
+<figure><img width="956" height="518" alt="Plant Operations VDI sign-in page" loading="lazy" src="img/01-vdi-portal.png"/><figcaption>The kiosk portal.</figcaption></figure>
 <p>From that prompt, <code>tree /f</code> on the profile showed two oddities: a <code>cmd.exe</code> sitting in Downloads, and a <code>putty.conf</code> in Documents.</p>
-<figure><img alt="tree /f output of the svc_vdi profile showing putty.conf and cmd.exe" loading="lazy" src="img/04-kiosk-profile-tree.png"/><figcaption>The profile tree. <code>putty.conf</code> is the interesting file.</figcaption></figure>
+<figure><img width="357" height="510" alt="tree /f output of the svc_vdi profile showing putty.conf and cmd.exe" loading="lazy" src="img/04-kiosk-profile-tree.png"/><figcaption>The profile tree. <code>putty.conf</code> is the interesting file.</figcaption></figure>
 <h4>Why it worked</h4>
 <p>A kiosk is only a kiosk until something in it can open a file dialog, a browser, or a path box. Any one of them is a way out. The <code>putty.conf</code> then turned that way out into a credential.</p>
 </div></div>
@@ -102,12 +102,12 @@
 </dl></div><div><h3>A PuTTY script with the password inline</h3>
 <h4>What I did</h4>
 <p><code>putty.conf</code> is a PowerShell script that registers a saved PuTTY session named <code>VDI-MGMT</code> (SSH to an internal host as <code>svc_vdi_mgmt</code>). The last <code>Set-ItemProperty</code> writes the password into the registry value in cleartext.</p>
-<figure><img alt="putty.conf contents with the password redacted" loading="lazy" src="img/05-putty-conf-redacted.png"/><figcaption>The script. Password redacted.</figcaption></figure>
+<figure><img width="907" height="379" alt="putty.conf contents with the password redacted" loading="lazy" src="img/05-putty-conf-redacted.png"/><figcaption>The script. Password redacted.</figcaption></figure>
 <p>One NetExec check told me what that account was worth:</p>
 <div class="term"><div class="bar"><span>Administrator</span><button class="cp">copy</button></div><pre><code>nxc smb $target -u svc_vdi_mgmt -p '&lt;redacted&gt;'
 SMB  10.0.20.49  445  VANTARAOPS  [+] VantaraOps\svc_vdi_mgmt:&lt;redacted&gt; (Pwn3d!)</code></pre></div>
 <p><code>Pwn3d!</code> means local administrator. Evil-WinRM then worked, and the root flag was on the Administrator's desktop.</p>
-<figure><img alt="Evil-WinRM listing the Administrator desktop and reading root.txt, flag redacted" loading="lazy" src="img/06-root-flag-redacted.png"/><figcaption>Administrator's desktop. Flag redacted.</figcaption></figure>
+<figure><img width="911" height="384" alt="Evil-WinRM listing the Administrator desktop and reading root.txt, flag redacted" loading="lazy" src="img/06-root-flag-redacted.png"/><figcaption>Administrator's desktop. Flag redacted.</figcaption></figure>
 <h4>Why it worked</h4>
 <p>The management account was a convenience for whoever had to SSH out of the kiosk, and its credentials lived next to the thing it was used for. It was also an administrator on the host the kiosk lives on.</p>
 </div></div>
@@ -139,6 +139,14 @@ SMB  10.0.20.49  445  VANTARAOPS  [+] VantaraOps\svc_vdi_mgmt:&lt;redacted&gt; (
 <li>A refused WinRM login doesn't mean a dead credential. <code>svc_vdi</code> was useless on 5985 and the key to the kiosk.</li>
 <li>When a tool fails (here, <code>upload</code>), change the transport, not the goal.</li>
 <li>The cleanest fix to a relay is shortening it. Four accounts shared three secrets' worth of storage mistakes; none of them is exotic.</li>
+</ul>
+</section>
+
+<section id="more"><span class="eyebrow">Keep reading</span><h2>Related case files</h2>
+<ul>
+<li><a href="/writeups/new-hire/">New Hire: KeePass crack to MSSQL xp_cmdshell</a></li>
+<li><a href="/writeups/gitoops/">GitOops: a public Terraform state file to root via Atlantis</a></li>
+<li><a href="/writeups/grep/">Grep: a leaked API key to file upload RCE</a></li>
 </ul>
 </section>
 

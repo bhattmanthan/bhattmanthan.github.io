@@ -108,7 +108,7 @@ p{margin:0 0 0.875rem;max-width:70ch}
 .term .rd{background:#D9D7CF}
 
 figure{margin:1rem 0}
-figure img{display:block;max-width:100%;border:1px solid var(--line)}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line)}
 figcaption{font-size:0.78125rem;color:var(--accent-muted);margin-top:0.375rem;font-family:'IBM Plex Mono',monospace}
 
 .dead{border:1px dashed var(--line);padding:1rem 1.125rem;margin:1.125rem 0}
