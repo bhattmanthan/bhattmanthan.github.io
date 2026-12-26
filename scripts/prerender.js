@@ -7,7 +7,7 @@ import { createElement, StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { createServer } from 'vite'
 
-const SITE = 'https://portfolio.bhattmanthan.dev'
+const SITE = `https://${readFileSync('CNAME', 'utf8').trim()}`
 const shell = readFileSync('dist/index.html', 'utf8')
 
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio.bhattmanthan.dev/sitemap.xml
+Sitemap: https://manthan.runs-on.dev/sitemap.xml
