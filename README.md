@@ -30,6 +30,14 @@ To run this project locally:
    npm run build
    ```
 
+## Adding a Write-Up
+
+`npm run build` also prerenders the home page and generates `sitemap.xml` and `404.html` (`scripts/prerender.js`). The build fails if a write-up is missing any of these:
+
+1. A `<link rel="canonical">` with its full URL. Copy the `<head>` of an existing write-up and edit it.
+2. The JSON-LD block, with `datePublished` and `dateModified` set. The sitemap date comes from `dateModified`.
+3. An entry in `src/components/WriteUps.jsx`.
+
 ## Architecture
 
 - Built using **React + Vite** for fast HMR and optimized production builds.
