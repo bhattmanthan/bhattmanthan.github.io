@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kitsune Case File — Manthan Bhatt</title>
+<title>HackSmarter Kitsune Writeup: ADCS ESC13, DPAPI and gMSA | Manthan Bhatt</title>
 <meta name="description" content="HackSmarter Kitsune: six-hop Active Directory compromise from an anonymous guest to Domain Admin via ADCS ESC13, DPAPI, gMSA and Backup Operators.">
 <meta property="og:title" content="HackSmarter: Kitsune — Case File">
 <meta property="og:description" content="Guest SMB → ESC13 → password reset → DPAPI → gMSA → Backup Operators → Domain Admin.">
 <meta property="og:image" content="https://portfolio.bhattmanthan.dev/writeups/kitsune/img/cover.png">
+<link rel="canonical" href="https://portfolio.bhattmanthan.dev/writeups/kitsune/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://portfolio.bhattmanthan.dev/writeups/kitsune/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "HackSmarter Kitsune Writeup: ADCS ESC13, DPAPI and gMSA", "description": "HackSmarter Kitsune: six-hop Active Directory compromise from an anonymous guest to Domain Admin via ADCS ESC13, DPAPI, gMSA and Backup Operators.", "image": "https://portfolio.bhattmanthan.dev/writeups/kitsune/img/cover.png", "url": "https://portfolio.bhattmanthan.dev/writeups/kitsune/", "mainEntityOfPage": "https://portfolio.bhattmanthan.dev/writeups/kitsune/", "datePublished": "2026-11-13", "dateModified": "2026-12-19", "author": {"@type": "Person", "@id": "https://portfolio.bhattmanthan.dev/#person", "name": "Manthan Bhatt", "url": "https://portfolio.bhattmanthan.dev/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/favicon.svg">
 <script>
   try {

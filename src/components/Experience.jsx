@@ -5,7 +5,7 @@ export default function Experience() {
   return (
     <section id="experience" className="section">
       <div className="section-head">
-        <div className="section-title">Field Experience</div>
+        <h2 className="section-title">Field Experience</h2>
       </div>
       
       <div className="experience-item">

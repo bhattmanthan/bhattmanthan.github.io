@@ -11,7 +11,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section">
       <div className="section-head">
-        <div className="section-title">Arsenal — Skills</div>
+        <h2 className="section-title">Arsenal — Skills</h2>
       </div>
 
       <div className="skills-grid">

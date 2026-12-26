@@ -5,7 +5,7 @@ export default function Education() {
   return (
     <section id="education" className="section">
       <div className="section-head">
-        <div className="section-title">Education & Certifications</div>
+        <h2 className="section-title">Education & Certifications</h2>
       </div>
 
       <div className="edu-entry">
@@ -17,7 +17,7 @@ export default function Education() {
       </div>
 
       <div className="section-head" style={{ marginTop: '56px' }}>
-        <div className="section-title">Credentials on File</div>
+        <h2 className="section-title">Credentials on File</h2>
         <div className="section-count">04 verified</div>
       </div>
 

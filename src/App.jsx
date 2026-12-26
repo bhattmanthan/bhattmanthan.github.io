@@ -10,8 +10,7 @@ import Footer from './components/Footer'
 
 import NotFound from './components/NotFound'
 
-function App() {
-  const path = window.location.pathname;
+function App({ path }) {
   if (path !== '/' && path !== '/index.html') {
     return <NotFound />
   }

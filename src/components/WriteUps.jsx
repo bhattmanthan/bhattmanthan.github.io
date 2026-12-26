@@ -62,7 +62,7 @@ export default function WriteUps() {
   return (
     <section id="writeups" className="section">
       <div className="section-head">
-        <div className="section-title">Case Files — Write-Ups</div>
+        <h2 className="section-title">Case Files — Write-Ups</h2>
         <div className="section-count">{String(writeups.length).padStart(2, '0')} on file · hardest to easiest, newest first</div>
       </div>
 

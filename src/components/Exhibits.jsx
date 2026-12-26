@@ -60,7 +60,7 @@ export default function Exhibits() {
   return (
     <section id="exhibits" className="section">
       <div className="section-head">
-        <div className="section-title">Exhibits — Projects</div>
+        <h2 className="section-title">Exhibits — Projects</h2>
         <div className="section-count">{String(featured.length + others.length).padStart(2, "0")} on file</div>
       </div>
 

@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New Hire Case File — Manthan Bhatt</title>
+<title>HackSmarter New Hire Writeup: KeePass to MSSQL xp_cmdshell | Manthan Bhatt</title>
 <meta name="description" content="HackSmarter New Hire: an onboarding password left on a guest share, a KeePass file on the IT share, and a SQL grant that runs commands as the admin user.">
 <meta property="og:title" content="HackSmarter: New Hire — Case File">
 <meta property="og:description" content="Guest SMB → default password spray → KeePass crack → WinRM → MSSQL impersonate sa → xp_cmdshell → password in a shortcut.">
 <meta property="og:image" content="https://portfolio.bhattmanthan.dev/writeups/new-hire/img/05-xp-cmdshell-reverse-shell.png">
+<link rel="canonical" href="https://portfolio.bhattmanthan.dev/writeups/new-hire/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://portfolio.bhattmanthan.dev/writeups/new-hire/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "HackSmarter New Hire Writeup: KeePass to MSSQL xp_cmdshell", "description": "HackSmarter New Hire: an onboarding password left on a guest share, a KeePass file on the IT share, and a SQL grant that runs commands as the admin user.", "image": "https://portfolio.bhattmanthan.dev/writeups/new-hire/img/05-xp-cmdshell-reverse-shell.png", "url": "https://portfolio.bhattmanthan.dev/writeups/new-hire/", "mainEntityOfPage": "https://portfolio.bhattmanthan.dev/writeups/new-hire/", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Person", "@id": "https://portfolio.bhattmanthan.dev/#person", "name": "Manthan Bhatt", "url": "https://portfolio.bhattmanthan.dev/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/favicon.svg">
 <script>
   try {

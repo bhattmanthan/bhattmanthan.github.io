@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitOops Case File — Manthan Bhatt</title>
+<title>HackSmarter GitOops Writeup: Terraform State to Root via Atlantis | Manthan Bhatt</title>
 <meta name="description" content="HackSmarter GitOops: a public Terraform state file leaks an SSH key, and an over-privileged Atlantis bot turns a pull request into a root shell.">
 <meta property="og:title" content="HackSmarter: GitOops — Case File">
 <meta property="og:description" content="Public S3 state → SSH key → Atlantis token → PR → root.">
 <meta property="og:image" content="https://portfolio.bhattmanthan.dev/writeups/gitoops/img/cover.png">
+<link rel="canonical" href="https://portfolio.bhattmanthan.dev/writeups/gitoops/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://portfolio.bhattmanthan.dev/writeups/gitoops/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "HackSmarter GitOops Writeup: Terraform State to Root via Atlantis", "description": "HackSmarter GitOops: a public Terraform state file leaks an SSH key, and an over-privileged Atlantis bot turns a pull request into a root shell.", "image": "https://portfolio.bhattmanthan.dev/writeups/gitoops/img/cover.png", "url": "https://portfolio.bhattmanthan.dev/writeups/gitoops/", "mainEntityOfPage": "https://portfolio.bhattmanthan.dev/writeups/gitoops/", "datePublished": "2026-12-01", "dateModified": "2026-12-19", "author": {"@type": "Person", "@id": "https://portfolio.bhattmanthan.dev/#person", "name": "Manthan Bhatt", "url": "https://portfolio.bhattmanthan.dev/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/favicon.svg">
 <script>
   try {

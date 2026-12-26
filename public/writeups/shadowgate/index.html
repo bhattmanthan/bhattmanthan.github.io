@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShadowGate Case File — Manthan Bhatt</title>
+<title>HackSmarter ShadowGate Writeup: ADCS ESC8 via PetitPotam | Manthan Bhatt</title>
 <meta name="description" content="HackSmarter ShadowGate: from a null SMB session to the krbtgt hash. Two weak passwords, then the domain controller is tricked into vouching for me to its own certificate authority (ADCS ESC8).">
 <meta property="og:title" content="HackSmarter: ShadowGate — Case File">
 <meta property="og:description" content="Null session → AS-REP roast → targeted Kerberoast → PetitPotam + NTLM relay to AD CS (ESC8) → DCSync.">
@@ -11,6 +11,12 @@
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://portfolio.bhattmanthan.dev/writeups/shadowgate/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://portfolio.bhattmanthan.dev/writeups/shadowgate/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "HackSmarter ShadowGate Writeup: ADCS ESC8 via PetitPotam", "description": "HackSmarter ShadowGate: from a null SMB session to the krbtgt hash. Two weak passwords, then the domain controller is tricked into vouching for me to its own certificate authority (ADCS ESC8).", "image": "https://portfolio.bhattmanthan.dev/writeups/shadowgate/img/00-cover.png", "url": "https://portfolio.bhattmanthan.dev/writeups/shadowgate/", "mainEntityOfPage": "https://portfolio.bhattmanthan.dev/writeups/shadowgate/", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Person", "@id": "https://portfolio.bhattmanthan.dev/#person", "name": "Manthan Bhatt", "url": "https://portfolio.bhattmanthan.dev/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/favicon.svg">
 <script>
   try {
