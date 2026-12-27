@@ -7,17 +7,20 @@
   --line: #C9C7BE;
   --stamp: #9C2B2B;
   --accent-muted: #6B6455;
+  --raised: var(--paper);
 }
 
 :root.dark {
   /* Dark mode (photocopy) */
-  --paper: #1A1A18;
-  --paper-dim: #232320;
-  --ink: #EDEBE4;
-  --ink-soft: #A8A69C;
-  --line: #3A3935;
-  --stamp: #D4645F;
-  --accent-muted: #8C8778;
+  color-scheme: dark;
+  --paper: #2A2A26;
+  --paper-dim: #363631;
+  --ink: #F2F0E9;
+  --ink-soft: #C6C4B9;
+  --line: #5A5850;
+  --stamp: #EE8C86;
+  --accent-muted: #ACA798;
+  --raised: var(--paper-dim);
 }
 
 * {
@@ -27,6 +30,8 @@
 }
 
 html {
+  /* 16px up to ~1370px wide, growing to 20px on very wide screens; same rule in casefile.css */
+  font-size: clamp(100%, .7rem + .35vw, 125%);
   scroll-behavior: smooth;
 }
 
@@ -39,9 +44,9 @@ body {
 }
 
 .wrap {
-  max-width: 920px;
+  width: 92%;
+  max-width: 88rem;
   margin: 0 auto;
-  padding: 0 24px;
 }
 
 /* Redaction Effect */

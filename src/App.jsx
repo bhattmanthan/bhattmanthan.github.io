@@ -18,8 +18,10 @@ function App({ path }) {
   return (
     <div className="wrap">
       <Masthead />
-      <Hero />
-      <Proof />
+      <div className="intro">
+        <Hero />
+        <Proof />
+      </div>
       <WriteUps />
       <Exhibits />
       <Experience />

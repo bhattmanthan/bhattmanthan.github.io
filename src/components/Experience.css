@@ -1,8 +1,8 @@
 .experience-item {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 32px;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
 }
 
 .experience-item:last-child {
@@ -17,7 +17,7 @@
 
 .exp-date {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   color: var(--accent-muted);
   text-transform: uppercase;
@@ -25,7 +25,7 @@
 
 .exp-role {
   font-family: 'IBM Plex Serif', serif;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--ink);
 }
@@ -33,14 +33,18 @@
 .exp-desc {
   font-family: 'IBM Plex Sans', sans-serif;
   color: var(--ink-soft);
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.6;
-  max-width: 680px;
+  max-width: 42.5rem;
 }
 
 .exp-note {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--accent-muted);
   font-style: italic;
+}
+
+@media (min-width: 900px) {
+  .experience-item { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; }
 }

@@ -1,9 +1,12 @@
 .masthead {
   border-bottom: 1px solid var(--ink);
-  padding: 18px 0;
+  padding: 1.125rem 0;
   position: sticky;
   top: 0;
-  background: var(--paper);
+  background: var(--raised);
+  /* carry the bar colour to both screen edges */
+  box-shadow: 0 0 0 100vmax var(--raised);
+  clip-path: inset(0 -100vmax);
   z-index: 100;
   transition: background-color 0.3s ease;
 }
@@ -13,11 +16,11 @@
   justify-content: space-between;
   align-items: baseline;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--ink-soft);
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .masthead-row strong {
@@ -28,17 +31,17 @@
 .status-pill {
   color: var(--stamp);
   border: 1px solid var(--stamp);
-  padding: 2px 8px;
+  padding: 2px 0.5rem;
   text-transform: uppercase;
 }
 
 .masthead-nav {
-  margin-top: 16px;
+  margin-top: 1rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 0.75rem;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--ink-soft);
@@ -53,4 +56,12 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
+}
+
+/* phones: the bar wraps to several lines, so let it scroll away */
+@media (max-width: 640px) {
+  .masthead { position: static; }
+  .masthead-nav { gap: 0.25rem 1.125rem; }
+  .masthead-nav span { display: none; }
+  .masthead-nav a { padding: 0.375rem 0; }
 }

@@ -4,6 +4,8 @@ import './Education.css';
 export default function Education() {
   return (
     <section id="education" className="section">
+      <div className="edu-grid">
+      <div>
       <div className="section-head">
         <h2 className="section-title">Education & Certifications</h2>
       </div>
@@ -16,7 +18,9 @@ export default function Education() {
         <p className="edu-desc">Nirma University, Ahmedabad · CGPA 8.23 · Expected 2028</p>
       </div>
 
-      <div className="section-head" style={{ marginTop: '56px' }}>
+      </div>
+      <div>
+      <div className="section-head">
         <h2 className="section-title">Credentials on File</h2>
         <div className="section-count">04 verified</div>
       </div>
@@ -49,6 +53,8 @@ export default function Education() {
           <span className="v-date">— Jul 2026</span>
           <span className="v-link">— <a href="https://breachlab.org/u/antisocialstare/certificate/ghost" target="_blank" rel="noopener noreferrer">[verify]</a></span>
         </div>
+      </div>
+      </div>
       </div>
     </section>
   );

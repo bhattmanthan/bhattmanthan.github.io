@@ -7,19 +7,19 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 4px;
-  padding: 14px 0;
+  padding: 0.875rem 0;
   border-bottom: 1px solid var(--line);
 }
 
 .skill-category:last-child { border-bottom: none; }
 
 @media (min-width: 640px) {
-  .skill-category { grid-template-columns: 120px 1fr; gap: 24px; }
+  .skill-category { grid-template-columns: 7.5rem 1fr; gap: 1.5rem; }
 }
 
 .skill-name {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--accent-muted);
@@ -27,7 +27,7 @@
 }
 
 .skill-items {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--ink);
   line-height: 1.6;
 }

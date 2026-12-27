@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin-bottom: 32px;
+  margin-bottom: 2rem;
 }
 
 .edu-meta {
@@ -13,14 +13,14 @@
 
 .edu-date {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   color: var(--accent-muted);
 }
 
 .edu-title {
   font-family: 'IBM Plex Serif', serif;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--ink);
 }
@@ -28,22 +28,22 @@
 .edu-desc {
   font-family: 'IBM Plex Sans', sans-serif;
   color: var(--ink-soft);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .verification-block {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.75rem;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--ink-soft);
 }
 
 .verify-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
   align-items: baseline;
 }
 
@@ -65,4 +65,10 @@
 
 .v-link a:hover, .v-link a:focus-visible {
   border-color: var(--ink);
+}
+
+.edu-grid { display: grid; gap: 1.5rem 3rem; }
+
+@media (min-width: 900px) {
+  .edu-grid { grid-template-columns: 1fr 1.4fr; }
 }

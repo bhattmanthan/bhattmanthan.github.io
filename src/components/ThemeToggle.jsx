@@ -37,7 +37,7 @@ export default function ThemeToggle() {
         border: 'none',
         color: 'var(--ink-soft)',
         fontFamily: "'IBM Plex Mono', monospace",
-        fontSize: '12px',
+        fontSize: '0.75rem',
         letterSpacing: '0.08em',
         cursor: 'pointer',
         textTransform: 'uppercase'
